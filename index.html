@@ -3,1067 +3,554 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Psyconix Research Foundation — Open Science in Service of All Life</title>
-  <meta name="description" content="Psyconix Research Foundation — 7 research domains, 1,015+ open-access articles, dedicated to humanity, all living beings, and the living Earth." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <title>Psyconix Research Foundation | 1,050+ Research Articles & 7 Domains</title>
+  <meta name="description" content="Psyconix Research Foundation - Non-profit Section 8 organization featuring 1,050+ research articles across Quantum Physics, AI, Biotechnology, Climate Change, Biodiversity, Human Biology, and Social Impact." />
   <style>
     :root {
-      --bg: #060b14;
-      --bg-2: #0a1220;
-      --card: #0e1829;
-      --card-hover: #122036;
-      --border: rgba(148, 163, 184, 0.14);
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --teal: #14b8a6;
-      --cyan: #22d3ee;
-      --purple: #8b5cf6;
-      --gold: #f59e0b;
-      --pink: #ec4899;
-      --emerald: #10b981;
+      --bg-dark: #030712;
+      --bg-card: #0b132b;
+      --accent-cyan: #00e5ff;
+      --accent-blue: #3a86ff;
+      --accent-green: #00f5a0;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: rgba(0, 229, 255, 0.25);
     }
 
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    * { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
+
     body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      line-height: 1.65;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
       overflow-x: hidden;
     }
-    h1, h2, h3, .serif { font-family: 'Playfair Display', Georgia, serif; }
 
-    /* Header */
     header {
-      position: sticky; top: 0; z-index: 200;
-      background: rgba(6, 11, 20, 0.92);
-      backdrop-filter: blur(14px);
+      position: sticky; top: 0; z-index: 1000;
+      background: rgba(3, 7, 18, 0.94);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
-      padding: 0.8rem 5%;
-      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-    }
-    .logo-wrap {
-      display: flex; align-items: center; gap: 0.65rem;
-      cursor: pointer; text-decoration: none; color: #fff;
-    }
-    .logo-svg { width: 34px; height: 34px; flex-shrink: 0; }
-    .logo-text { font-weight: 700; letter-spacing: 0.12em; font-size: 0.98rem; line-height: 1.1; }
-    .logo-sub { font-size: 0.58rem; color: var(--muted); letter-spacing: 0.18em; display: block; }
-    .desktop-nav { display: flex; align-items: center; gap: 1.2rem; }
-    .desktop-nav button, .mobile-menu button {
-      background: none; border: none; color: var(--muted);
-      font-size: 0.9rem; font-weight: 500; cursor: pointer; transition: color 0.2s;
-    }
-    .desktop-nav button:hover, .desktop-nav button.active { color: var(--cyan); }
-    .btn-teal {
-      background: #0d9488; color: #fff; border: none; border-radius: 8px;
-      padding: 0.6rem 1.2rem; font-weight: 600; font-size: 0.88rem; cursor: pointer;
-      transition: background 0.2s, transform 0.15s;
-    }
-    .btn-teal:hover { background: #14b8a6; transform: translateY(-1px); }
-    .btn-outline {
-      background: transparent; color: var(--text); border: 1px solid var(--border);
-      border-radius: 8px; padding: 0.55rem 1rem; font-size: 0.86rem; cursor: pointer;
-      transition: border-color 0.2s, color 0.2s;
-    }
-    .btn-outline:hover { border-color: var(--teal); color: var(--teal); }
-    .hamburger {
-      display: none; background: none; border: 1px solid var(--border); color: #fff;
-      padding: 0.35rem 0.6rem; border-radius: 6px; font-size: 1.2rem; cursor: pointer;
-    }
-    .mobile-menu {
-      display: none; position: fixed; inset: 0; z-index: 300;
-      background: rgba(6, 11, 20, 0.98); padding: 1.5rem 6%; flex-direction: column; gap: 0.4rem;
-      overflow-y: auto;
-    }
-    .mobile-menu.open { display: flex; }
-    .mobile-menu-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
-    .mobile-menu button { text-align: left; font-size: 1.15rem; padding: 0.7rem 0; border-bottom: 1px solid var(--border); color: #e2e8f0; }
-
-    /* Layout */
-    main { flex: 1; width: 100%; max-width: 1200px; margin: 0 auto; padding: 2rem 5% 4rem; }
-    .eyebrow {
-      font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
-      color: var(--teal); font-weight: 600; margin-bottom: 0.6rem; display: block;
-    }
-    .eyebrow-gold { color: var(--gold); }
-    .section { padding: 3rem 0; }
-    .section-title { font-size: clamp(1.8rem, 3.8vw, 2.7rem); color: #fff; line-height: 1.2; margin-bottom: 0.9rem; }
-    .section-sub { color: var(--muted); max-width: 680px; font-size: 0.98rem; margin-bottom: 1.8rem; }
-
-    /* Hero */
-    .hero { text-align: center; padding: 2.5rem 0 2rem; }
-    .hero-banner-box {
-      max-width: 340px; margin: 0 auto 1.2rem; padding: 1rem 1.4rem;
-      border-radius: 12px; background: #091224; border: 1px solid var(--border);
-      display: flex; align-items: center; justify-content: center; gap: 0.7rem;
-    }
-    .hero-dots { display: flex; justify-content: center; gap: 1.2rem; flex-wrap: wrap; margin: 1rem 0 2.5rem; font-size: 0.85rem; color: #cbd5e1; }
-    .dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; margin-right: 0.35rem; }
-
-    /* Live Motion Cards */
-    .motion-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.2rem; margin: 1.5rem 0 2rem; }
-    .motion-card {
-      position: relative; border-radius: 16px; overflow: hidden; height: 270px;
-      background: #02050c; border: 1px solid var(--border); cursor: pointer;
-    }
-    .motion-card canvas { width: 100%; height: 100%; display: block; }
-    .motion-overlay {
-      position: absolute; inset: 0; padding: 1rem 1.2rem;
-      display: flex; flex-direction: column; justify-content: space-between;
-      background: linear-gradient(to top, rgba(2,5,12,0.92) 0%, transparent 55%);
-    }
-    .live-badge {
-      display: inline-flex; align-items: center; gap: 0.35rem;
-      background: rgba(0,0,0,0.6); border: 1px solid rgba(20,184,166,0.4);
-      color: var(--teal); font-size: 0.68rem; font-weight: 700; padding: 0.2rem 0.55rem; border-radius: 99px; width: fit-content;
-    }
-    .num-badge {
-      position: absolute; top: 1rem; right: 1rem;
-      width: 28px; height: 28px; border-radius: 50%;
-      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16);
-      display: grid; place-items: center; font-size: 0.72rem; color: var(--teal); font-weight: 600;
+      padding: 14px 5%;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
     }
 
-    /* 7 Domains Grid */
-    .domains-grid {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem;
-    }
-    .domain-card {
-      position: relative; border-radius: 14px; overflow: hidden; min-height: 190px;
-      border: 1px solid var(--border); cursor: pointer; display: flex; align-items: flex-end;
-      padding: 1.2rem; transition: transform 0.2s, border-color 0.2s;
-      background-size: cover; background-position: center;
-    }
-    .domain-card:hover { transform: translateY(-3px); border-color: var(--teal); }
-    .domain-card::before {
-      content: ''; position: absolute; inset: 0;
-      background: linear-gradient(to top, rgba(6,11,20,0.95) 10%, rgba(6,11,20,0.35) 100%);
-    }
-    .domain-card > * { position: relative; z-index: 1; }
-    .domain-card.tall { grid-row: span 2; min-height: 396px; }
-    .domain-card.wide { grid-column: span 2; min-height: 170px; }
-    .d-num {
-      position: absolute; top: 0.85rem; left: 0.85rem; z-index: 2;
-      width: 28px; height: 28px; border-radius: 50%;
-      background: rgba(10,18,32,0.72); border: 1px solid rgba(255,255,255,0.2);
-      display: grid; place-items: center; font-size: 0.72rem; color: var(--cyan);
-    }
-    .d-title { font-family: 'Playfair Display', serif; font-size: 1.18rem; color: #fff; }
-    .d-explore { font-size: 0.78rem; color: var(--teal); margin-top: 0.2rem; display: block; }
+    .logo { font-size: 1.35rem; font-weight: 800; color: #fff; text-decoration: none; letter-spacing: 1px; }
+    .logo span { color: var(--accent-cyan); }
 
-    /* Cards */
-    .grid-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1.1rem; }
-    .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-      padding: 1.4rem; transition: border-color 0.2s, transform 0.2s;
-    }
-    .card.clickable { cursor: pointer; }
-    .card.clickable:hover { border-color: var(--teal); transform: translateY(-2px); background: var(--card-hover); }
-    .tag {
-      display: inline-block; font-size: 0.7rem; font-weight: 600; padding: 0.22rem 0.65rem;
-      border-radius: 99px; margin-bottom: 0.65rem;
-      background: rgba(20,184,166,0.12); color: var(--teal); border: 1px solid rgba(20,184,166,0.28);
-    }
-    .tag-purple { background: rgba(139,92,246,0.14); color: #a78bfa; border-color: rgba(139,92,246,0.3); }
-    .tag-gold { background: rgba(245,158,11,0.14); color: #fbbf24; border-color: rgba(245,158,11,0.3); }
-    .card h3 { font-size: 1.12rem; color: #fff; margin-bottom: 0.4rem; line-height: 1.35; }
-    .card p { font-size: 0.89rem; color: var(--muted); }
-    .card-meta { font-size: 0.78rem; color: #64748b; margin-top: 0.9rem; display: flex; gap: 1rem; align-items: center; }
+    nav { display: flex; gap: 16px; flex-wrap: wrap; }
+    nav a { color: var(--text-main); text-decoration: none; font-size: 0.92rem; font-weight: 500; transition: 0.25s; }
+    nav a:hover { color: var(--accent-cyan); }
 
-    /* Quotes & Stats */
-    .quote-box {
-      background: var(--card); border: 1px solid var(--border); border-left: 3px solid var(--teal);
-      border-radius: 12px; padding: 1.8rem; margin: 2rem 0;
+    .hero {
+      text-align: center; padding: 75px 5% 50px;
+      background: radial-gradient(circle at top, rgba(0, 229, 255, 0.16), transparent 65%);
     }
-    .quote-box p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.15rem; color: #e2e8f0; margin-bottom: 0.7rem; }
-    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
-    .stat-box { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.3rem; text-align: center; }
-    .stat-box h3 { font-size: 1.9rem; color: var(--teal); }
-    .stat-box p { font-size: 0.8rem; color: var(--muted); }
-
-    /* Search & Filter Pills */
-    .search-box { display: flex; gap: 0.6rem; margin-bottom: 1.2rem; }
-    .search-box input {
-      flex: 1; padding: 0.8rem 1rem; border-radius: 10px;
-      border: 1px solid var(--border); background: var(--card); color: #fff; font-size: 0.94rem; outline: none;
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 800; margin-bottom: 14px;
+      background: linear-gradient(90deg, #fff, #00e5ff, #00f5a0);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
-    .search-box input:focus { border-color: var(--teal); }
-    .pills-row { display: flex; gap: 0.5rem; overflow-x: auto; padding-bottom: 0.6rem; margin-bottom: 1.2rem; }
-    .pill-btn {
-      white-space: nowrap; padding: 0.42rem 0.95rem; border-radius: 99px;
-      border: 1px solid var(--border); background: var(--card); color: var(--muted);
-      font-size: 0.82rem; cursor: pointer; transition: all 0.2s;
+    .hero p { max-width: 780px; margin: 0 auto 24px; color: var(--text-muted); font-size: 1.06rem; }
+    .stats-bar { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-bottom: 24px; }
+    .stat-pill {
+      background: rgba(0, 229, 255, 0.08); border: 1px solid var(--border);
+      padding: 8px 18px; border-radius: 30px; font-size: 0.9rem; color: var(--accent-cyan); font-weight: 600;
     }
-    .pill-btn.active, .pill-btn:hover { background: #0d9488; color: #fff; border-color: #0d9488; }
 
-    /* Article Reader */
-    .reader { max-width: 820px; margin: 0 auto; background: var(--bg-2); border: 1px solid var(--border); border-radius: 16px; padding: clamp(1.3rem, 4vw, 2.8rem); }
-    .breadcrumb { font-size: 0.78rem; color: var(--muted); margin-bottom: 1rem; }
-    .breadcrumb span { color: var(--teal); cursor: pointer; }
-    .reader h1 { font-size: clamp(1.7rem, 3.5vw, 2.4rem); color: #fff; line-height: 1.22; margin-bottom: 0.8rem; }
-    .reader-lead { color: #cbd5e1; font-size: 1.02rem; margin-bottom: 1rem; }
-    .reader-meta { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border); font-size: 0.8rem; color: var(--muted); align-items: center; }
-    .reader-body p { color: #cbd5e1; margin-bottom: 1.15rem; font-size: 0.98rem; line-height: 1.78; }
-    .reader-body h3 { color: #fff; font-size: 1.2rem; margin: 1.6rem 0 0.6rem; }
-    .cite-box { background: #060b14; border: 1px solid var(--border); border-radius: 10px; padding: 1rem; font-size: 0.82rem; color: var(--muted); margin: 1.8rem 0; word-break: break-word; }
+    .btn-group { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+    .btn { padding: 12px 26px; border-radius: 30px; text-decoration: none; font-weight: 600; font-size: 0.95rem; transition: 0.3s; display: inline-block; cursor: pointer; border: none; }
+    .btn-primary { background: linear-gradient(90deg, var(--accent-blue), var(--accent-cyan)); color: #030712; }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 22px rgba(0, 229, 255, 0.45); }
+    .btn-outline { background: transparent; border: 1px solid var(--accent-cyan); color: var(--accent-cyan); }
+    .btn-outline:hover { background: rgba(0, 229, 255, 0.12); }
 
-    /* Pagination */
-    .pagination { display: flex; justify-content: center; align-items: center; gap: 0.6rem; margin-top: 2rem; flex-wrap: wrap; }
+    section { padding: 60px 5%; max-width: 1320px; margin: 0 auto; }
+    .section-title { text-align: center; margin-bottom: 36px; }
+    .section-title h2 { font-size: clamp(1.7rem, 3vw, 2.35rem); color: #fff; margin-bottom: 8px; }
+    .section-title p { color: var(--text-muted); max-width: 680px; margin: 0 auto; }
 
-    /* Social Grid */
-    .social-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(115px, 1fr)); gap: 0.7rem; max-width: 680px; margin: 1.4rem auto; }
-    .soc-btn {
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      padding: 0.75rem 0.5rem; border-radius: 10px; text-decoration: none;
-      color: #fff; font-weight: 600; font-size: 0.78rem; transition: transform 0.15s, opacity 0.2s;
+    /* Highlighted Motion Cards (Universe Alive + 7 Domains) */
+    .visuals-grid, .domains-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(275px, 1fr)); gap: 22px;
     }
-    .soc-btn:hover { transform: translateY(-2px); opacity: 0.92; }
 
-    /* Footer */
+    .visual-card, .domain-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+    }
+    .visual-card:hover, .domain-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 26px rgba(0, 229, 255, 0.22);
+    }
+
+    .visual-frame {
+      width: 100%; height: 210px; position: relative;
+      background: #000; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .earth-3d {
+      width: 165px; height: 165px; border-radius: 50%;
+      background-image: url('https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?auto=format&fit=crop&w=900&q=80');
+      background-size: 200% 100%;
+      box-shadow: inset -28px -10px 45px rgba(0, 0, 0, 0.9), 0 0 30px rgba(0, 180, 255, 0.5);
+      animation: rotateEarth 18s linear infinite;
+    }
+
+    .motion-img {
+      width: 100%; height: 100%; object-fit: cover;
+      animation: slowZoomPan 12s ease-in-out infinite alternate;
+    }
+    .rotate-glow {
+      animation: subtleOrbit 10s ease-in-out infinite alternate;
+    }
+
+    @keyframes rotateEarth {
+      from { background-position: 0% 50%; }
+      to { background-position: 200% 50%; }
+    }
+    @keyframes slowZoomPan {
+      0% { transform: scale(1) translate(0, 0); filter: brightness(0.96) contrast(1.08); }
+      100% { transform: scale(1.16) translate(-6px, -4px); filter: brightness(1.14) contrast(1.16); }
+    }
+    @keyframes subtleOrbit {
+      0% { transform: scale(1.05) rotate(-1.5deg); filter: brightness(0.98) saturate(1.1); }
+      100% { transform: scale(1.18) rotate(1.5deg); filter: brightness(1.15) saturate(1.25); }
+    }
+
+    .visual-card { padding: 16px; text-align: center; }
+    .visual-card h3 { color: var(--accent-cyan); font-size: 1.08rem; margin-top: 12px; }
+    .visual-card p { font-size: 0.86rem; color: var(--text-muted); margin-top: 4px; }
+
+    .domain-content { padding: 18px; }
+    .domain-tag { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; color: var(--accent-green); font-weight: 700; }
+    .domain-content h3 { font-size: 1.2rem; color: #fff; margin: 6px 0; }
+    .domain-content p { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 14px; }
+
+    /* 1,050+ Articles Library Controls */
+    .library-controls {
+      display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-bottom: 28px;
+    }
+    .search-input, .filter-select {
+      padding: 12px 16px; border-radius: 10px;
+      border: 1px solid var(--border); background: #0b132b; color: #fff;
+      font-size: 0.95rem; outline: none;
+    }
+    .search-input { min-width: 260px; flex: 1; max-width: 440px; }
+    .search-input:focus, .filter-select:focus { border-color: var(--accent-cyan); }
+
+    .articles-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px;
+    }
+    .article-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 18px; display: flex; flex-direction: column;
+      transition: 0.25s;
+    }
+    .article-card:hover { border-color: var(--accent-cyan); transform: translateY(-3px); }
+    .article-meta { font-size: 0.78rem; color: var(--accent-green); font-weight: 600; margin-bottom: 6px; }
+    .article-card h4 { font-size: 1.02rem; color: #fff; margin-bottom: 8px; }
+    .article-card p { font-size: 0.87rem; color: var(--text-muted); margin-bottom: 14px; flex-grow: 1; }
+
+    .read-btn {
+      background: rgba(0, 229, 255, 0.1); color: var(--accent-cyan);
+      border: 1px solid var(--accent-cyan); padding: 7px 14px; border-radius: 8px;
+      cursor: pointer; font-weight: 600; font-size: 0.84rem; align-self: flex-start; transition: 0.2s;
+    }
+    .read-btn:hover { background: var(--accent-cyan); color: #030712; }
+
+    .pagination {
+      display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 28px; flex-wrap: wrap;
+    }
+
+    /* Volunteer & Social */
+    .volunteer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; }
+    .vol-card {
+      background: var(--bg-card); border-left: 4px solid var(--accent-green);
+      border-top: 1px solid var(--border); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      border-radius: 10px; padding: 16px 18px;
+    }
+    .vol-card h4 { color: #fff; margin-bottom: 4px; }
+    .vol-card p { color: var(--text-muted); font-size: 0.88rem; }
+
+    .social-bar { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+    .social-link {
+      padding: 10px 18px; border-radius: 25px; background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border); color: #fff; text-decoration: none; font-size: 0.9rem; transition: 0.25s;
+    }
+    .social-link:hover { background: var(--accent-cyan); color: #030712; font-weight: 600; }
+
+    /* Modal */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.84);
+      z-index: 2000; justify-content: center; align-items: center; padding: 20px;
+    }
+    .modal-box {
+      background: #0b132b; border: 1px solid var(--accent-cyan); border-radius: 16px;
+      max-width: 760px; width: 100%; max-height: 86vh; overflow-y: auto; padding: 26px; position: relative;
+    }
+    .close-modal { position: absolute; top: 12px; right: 18px; background: none; border: none; color: #fff; font-size: 1.7rem; cursor: pointer; }
+    .modal-box h2 { color: var(--accent-cyan); margin-bottom: 12px; padding-right: 30px; }
+    .modal-box p { color: #e2e8f0; margin-bottom: 12px; line-height: 1.75; }
+
     footer {
-      border-top: 1px solid var(--border); background: #04070e;
-      padding: 3rem 5% 2rem; margin-top: 2rem;
+      background: #02040a; border-top: 1px solid var(--border);
+      text-align: center; padding: 36px 5% 26px; margin-top: 40px;
     }
-    .footer-inner { max-width: 1200px; margin: 0 auto; }
-    .footer-links {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
-      gap: 0.55rem 1rem; margin: 1.2rem 0 2rem;
-    }
-    .footer-links button {
-      background: none; border: none; text-align: left; color: var(--muted);
-      font-size: 0.85rem; cursor: pointer; transition: color 0.2s; padding: 0.15rem 0;
-    }
-    .footer-links button:hover { color: var(--cyan); }
-    .footer-bottom {
-      border-top: 1px solid var(--border); padding-top: 1.4rem;
-      text-align: center; font-size: 0.78rem; color: #64748b;
-    }
-
-    @media (max-width: 760px) {
-      .desktop-nav { display: none; }
-      .hamburger { display: block; }
-      .domains-grid { grid-template-columns: 1fr; }
-      .domain-card.tall, .domain-card.wide { grid-row: span 1; grid-column: span 1; min-height: 175px; }
-    }
+    footer p { color: var(--text-muted); font-size: 0.88rem; margin: 5px 0; }
+    footer a { color: var(--accent-cyan); text-decoration: none; }
   </style>
 </head>
 <body>
 
-  <!-- Header -->
   <header>
-    <div class="logo-wrap" onclick="navigate('home')">
-      <svg class="logo-svg" viewBox="0 0 100 100" fill="none">
-        <ellipse cx="50" cy="50" rx="42" ry="18" stroke="#8b5cf6" stroke-width="3" transform="rotate(30 50 50)"/>
-        <ellipse cx="50" cy="50" rx="42" ry="18" stroke="#14b8a6" stroke-width="3" transform="rotate(-30 50 50)"/>
-        <ellipse cx="50" cy="50" rx="42" ry="18" stroke="#60a5fa" stroke-width="3" transform="rotate(90 50 50)"/>
-        <path d="M12 50 Q 25 32, 38 50 T 62 50 T 88 50" stroke="#e2e8f0" stroke-width="3.5" fill="none"/>
-        <circle cx="50" cy="50" r="6" fill="#22d3ee"/>
-      </svg>
-      <div>
-        <div class="logo-text">PSYCONIX</div>
-        <span class="logo-sub">RESEARCH FOUNDATION</span>
-      </div>
-    </div>
-
-    <nav class="desktop-nav">
-      <button onclick="navigate('research')">Research</button>
-      <button onclick="navigate('articles', 1)">Publications</button>
-      <button onclick="navigate('about')">About</button>
-      <button onclick="navigate('programs')">Programs</button>
-      <button onclick="navigate('community')">Community</button>
-      <button onclick="navigate('contact')">Contact</button>
-      <button class="btn-teal" onclick="navigate('research')">Explore Research</button>
+    <a href="#home" class="logo">PSYCONIX <span>RESEARCH</span></a>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#universe">Universe Alive</a>
+      <a href="#domains">7 Domains</a>
+      <a href="#articles">1,050 Articles</a>
+      <a href="#volunteer">Volunteer</a>
+      <a href="#contact">Contact</a>
     </nav>
-
-    <button class="hamburger" onclick="toggleMenu(true)" aria-label="Open menu">☰</button>
   </header>
 
-  <!-- Mobile Drawer -->
-  <div class="mobile-menu" id="mobileMenu">
-    <div class="mobile-menu-top">
-      <span class="logo-text">PSYCONIX</span>
-      <button onclick="toggleMenu(false)" style="border:none;font-size:1.5rem;color:#fff;width:auto;">✕</button>
+  <section id="home" class="hero">
+    <h1>Advancing Science for Humanity, Nature & Life</h1>
+    <p>Psyconix Research Foundation — A non-profit Section 8 initiative dedicated to open-access research across quantum physics, AI, biotechnology, climate, biodiversity, human biology, and social impact.</p>
+    <div class="stats-bar">
+      <div class="stat-pill">7 Core Domains</div>
+      <div class="stat-pill">1,050 Unique Research Articles</div>
+      <div class="stat-pill">Open-Access Knowledge</div>
     </div>
-    <button onclick="navigate('home');toggleMenu(false)">Home</button>
-    <button onclick="navigate('research');toggleMenu(false)">Research</button>
-    <button onclick="navigate('articles', 1);toggleMenu(false)">Publications (1,015 Articles)</button>
-    <button onclick="navigate('about');toggleMenu(false)">About</button>
-    <button onclick="navigate('mission');toggleMenu(false)">Mission</button>
-    <button onclick="navigate('team');toggleMenu(false)">Team</button>
-    <button onclick="navigate('programs');toggleMenu(false)">Programs</button>
-    <button onclick="navigate('community');toggleMenu(false)">Community</button>
-    <button onclick="navigate('contact');toggleMenu(false)">Contact</button>
-    <button class="btn-teal" style="margin-top:1.2rem;text-align:center;" onclick="navigate('research');toggleMenu(false)">Explore Research</button>
+    <div class="btn-group">
+      <a href="#articles" class="btn btn-primary">Explore 1,050 Articles</a>
+      <a href="#domains" class="btn btn-outline">View 7 Domains</a>
+    </div>
+  </section>
+
+  <!-- Live Rotating Visuals -->
+  <section id="universe">
+    <div class="section-title">
+      <h2>The Universe is Alive</h2>
+      <p>Highlighted realistic motion visuals symbolizing Earth observation, genetics, quantum fields, and neural intelligence.</p>
+    </div>
+    <div class="visuals-grid">
+      <div class="visual-card">
+        <div class="visual-frame"><div class="earth-3d"></div></div>
+        <h3>Live Satellite Earth</h3>
+        <p>Continuous orbital rotation view.</p>
+      </div>
+      <div class="visual-card">
+        <div class="visual-frame"><img class="motion-img rotate-glow" src="https://images.unsplash.com/photo-1530026405186-ed1f139313f8?auto=format&fit=crop&w=900&q=80" alt="3D DNA Helix" /></div>
+        <h3>3D DNA Double Helix</h3>
+        <p>Dynamic molecular structure.</p>
+      </div>
+      <div class="visual-card">
+        <div class="visual-frame"><img class="motion-img" src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=900&q=80" alt="Quantum Field" /></div>
+        <h3>Quantum Particle Motion</h3>
+        <p>Wave fluctuations and entanglement.</p>
+      </div>
+      <div class="visual-card">
+        <div class="visual-frame"><img class="motion-img rotate-glow" src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=900&q=80" alt="Neural AI" /></div>
+        <h3>Neural AI Network</h3>
+        <p>Interconnected learning pathways.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 Highlighted Domains with Rotating/Motion Visuals -->
+  <section id="domains">
+    <div class="section-title">
+      <h2>7 Highlighted Research Domains</h2>
+      <p>Every domain features live motion visuals. Click any domain to jump straight to its 150 research articles.</p>
+    </div>
+    <div class="domains-grid" id="domainsContainer"></div>
+  </section>
+
+  <!-- 1,050 Articles Searchable Library -->
+  <section id="articles">
+    <div class="section-title">
+      <h2>1,050 Research Articles Library</h2>
+      <p>Search by keyword or filter by any of the 7 domains to read individual research notes.</p>
+    </div>
+    <div class="library-controls">
+      <input type="text" id="searchInput" class="search-input" placeholder="Search articles (e.g., Quantum, AI, DNA, Forest)..." />
+      <select id="domainFilter" class="filter-select">
+        <option value="ALL">All 7 Domains (1,050 Articles)</option>
+      </select>
+    </div>
+    <div id="articleCount" style="text-align:center; color:#00e5ff; margin-bottom:18px; font-weight:600;"></div>
+    <div class="articles-grid" id="articlesContainer"></div>
+    <div class="pagination">
+      <button class="btn btn-outline" id="prevPage">← Previous</button>
+      <span id="pageInfo" style="color:#94a3b8; font-weight:600;"></span>
+      <button class="btn btn-outline" id="nextPage">Next →</button>
+    </div>
+  </section>
+
+  <!-- Volunteer Framework -->
+  <section id="volunteer">
+    <div class="section-title">
+      <h2>Volunteer Guidance Framework</h2>
+      <p>Unique, non-repeating volunteer roles for open-science collaboration.</p>
+    </div>
+    <div class="volunteer-grid" id="volunteerContainer"></div>
+  </section>
+
+  <!-- Contact & All 15 Real Links -->
+  <section id="contact" style="text-align:center;">
+    <div class="section-title">
+      <h2>Connect With Psyconix</h2>
+      <p>Official Email (24/7): <a href="mailto:help@psyconix.org" style="color:#00e5ff;">help@psyconix.org</a></p>
+    </div>
+    <div class="social-bar" id="socialLinksContainer"></div>
+  </section>
+
+  <!-- Modal -->
+  <div class="modal-overlay" id="articleModal" onclick="if(event.target.id==='articleModal') this.style.display='none'">
+    <div class="modal-box">
+      <button class="close-modal" onclick="document.getElementById('articleModal').style.display='none'">&times;</button>
+      <div id="modalMeta" style="color:#00f5a0; font-size:0.85rem; margin-bottom:6px; font-weight:700;"></div>
+      <h2 id="modalTitle"></h2>
+      <div id="modalBody"></div>
+    </div>
   </div>
 
-  <!-- Main SPA View -->
-  <main id="app"></main>
-
-  <!-- Footer -->
   <footer>
-    <div class="footer-inner">
-      <div class="logo-wrap" style="margin-bottom:0.8rem;" onclick="navigate('home')">
-        <svg class="logo-svg" viewBox="0 0 100 100" fill="none">
-          <ellipse cx="50" cy="50" rx="42" ry="18" stroke="#8b5cf6" stroke-width="3" transform="rotate(30 50 50)"/>
-          <ellipse cx="50" cy="50" rx="42" ry="18" stroke="#14b8a6" stroke-width="3" transform="rotate(-30 50 50)"/>
-          <path d="M12 50 Q 25 32, 38 50 T 62 50 T 88 50" stroke="#e2e8f0" stroke-width="3.5" fill="none"/>
-        </svg>
-        <div class="logo-text">PSYCONIX</div>
-      </div>
-      <p style="color:var(--muted);font-size:0.9rem;max-width:440px;">Open, Free, and Dedicated to Humanity, All Living Beings, and the Living Earth.</p>
-      <p style="color:#cbd5e1;font-size:0.85rem;margin-top:0.5rem;">📍 Patna, Bihar — India 800001</p>
-      <p style="font-size:0.85rem;margin-top:0.2rem;">24/7 Help: <a href="mailto:help@psyconix.org" style="color:var(--cyan);text-decoration:none;">help@psyconix.org</a></p>
-
-      <div style="margin-top:1.8rem;">
-        <span class="eyebrow eyebrow-gold">QUICK LINKS</span>
-        <div class="footer-links" id="quickLinksGrid"></div>
-      </div>
-
-      <div style="margin-top:1.6rem;">
-        <span class="eyebrow eyebrow-gold">CONNECT WITH US</span>
-        <div class="social-grid">
-          <a class="soc-btn" style="background:linear-gradient(135deg,#10b981,#059669);" href="https://www.whatsapp.com" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-          <a class="soc-btn" style="background:linear-gradient(135deg,#0284c7,#0369a1);" href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <a class="soc-btn" style="background:linear-gradient(135deg,#f97316,#db2777);" href="https://www.instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
-          <a class="soc-btn" style="background:#1877f2;" href="https://www.facebook.com" target="_blank" rel="noopener noreferrer">Facebook</a>
-          <a class="soc-btn" style="background:#1e293b;border:1px solid #334155;" href="https://github.com/psyconix-org" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a class="soc-btn" style="background:#dc2626;" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer">YouTube</a>
-          <a class="soc-btn" style="background:#facc15;color:#000;" href="https://www.snapchat.com" target="_blank" rel="noopener noreferrer">Snapchat</a>
-          <a class="soc-btn" style="background:#000;border:1px solid #334155;" href="https://x.com" target="_blank" rel="noopener noreferrer">X</a>
-          <a class="soc-btn" style="background:#2563eb;" href="https://www.facebook.com" target="_blank" rel="noopener noreferrer">FB Page</a>
-          <a class="soc-btn" style="background:#334155;" href="https://www.facebook.com" target="_blank" rel="noopener noreferrer">FB Profile</a>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <p>© 2024–2026 Psyconix Research Foundation. All Rights Reserved.</p>
-        <p style="margin-top:0.25rem;">Powered by Psyconix Organization • Designed &amp; Developed by Ravi Kumar</p>
-        <p style="margin-top:0.4rem;letter-spacing:0.2em;color:var(--teal);">v 0.1.α &nbsp; EARLY ACCESS</p>
-      </div>
-    </div>
+    <p>&copy; 2024–2026 Psyconix Research Foundation. All Rights Reserved.</p>
+    <p>Powered by Psyconix Organization | Founder &amp; Lead Researcher: Ravi Kumar</p>
+    <p>Official Email: <a href="mailto:help@psyconix.org">help@psyconix.org</a></p>
   </footer>
 
   <script>
-    // =========================================
-    // 7 RESEARCH DOMAINS (EXACT FROM SCREENSHOTS)
-    // =========================================
+    /* ============================================================
+       SECTION 1: SOCIAL_LINKS (Aapke sabhi 15 real clickable links)
+       ============================================================ */
+    const SOCIAL_LINKS = [
+      { name: "Official Website (.org)", url: "https://psyconix.org" },
+      { name: "Email Us (24/7)", url: "mailto:help@psyconix.org" },
+      { name: "GitHub (Psyconix)", url: "https://github.com/psyconix-org" },
+      { name: "YouTube (Psyconix)", url: "https://youtube.com/@psyconix.org1?si=_ufY6IptiLDh7NBb" },
+      { name: "Instagram (Psyconix)", url: "https://www.instagram.com/psyconix_org?utm_source=qr&jplx=MTY4cmgwY3kzdDhrdQ==" },
+      { name: "Instagram (Founder)", url: "https://www.instagram.com/mr_ravi_kumar7770?hvrq=NW10cWpsa2lrZ253" },
+      { name: "LinkedIn (Founder)", url: "https://www.linkedin.com/in/ravi-kumar-177375296?utm_source=share_via&utm_content=profile&utm_medium=member_android" },
+      { name: "Facebook (Psyconix)", url: "https://www.facebook.com/share/1A5ih584fb/" },
+      { name: "Facebook Profile (Founder)", url: "https://www.facebook.com/share/1FpTUVbsHW/" },
+      { name: "Facebook (Founder Page 1)", url: "https://www.facebook.com/share/19bAkxcwCC/" },
+      { name: "Facebook (Founder Page 2)", url: "https://www.facebook.com/share/1NUsqirmWc/" },
+      { name: "X / Twitter (Founder)", url: "https://x.com/KumarMr96769" },
+      { name: "Snapchat (Founder)", url: "https://www.snapchat.com/add/ravi_7770x" },
+      { name: "WhatsApp (Psyconix)", url: "https://wa.me/psyconix_com" },
+      { name: "WhatsApp Channel (Founder)", url: "https://whatsapp.com/channel/0029Va5eDm7J93waV9zPA700" }
+    ];
+
+    /* ============================================================
+       SECTION 2: DOMAINS (7 Highlighted Domains + Motion Images/GIF)
+       Agar khud ki .gif ya .mp4 file lagani ho to img URL ki jagah file ka naam likhein.
+       ============================================================ */
     const DOMAINS = [
       {
-        id: 'quantum', num: '01', name: 'Quantum Physics',
-        short: 'Fundamental nature of matter, energy, and consciousness',
-        desc: 'Quantum Physics explores the fundamental nature of matter and energy at the smallest scales. From wave-particle duality to quantum entanglement, this domain investigates the deep structure of reality.',
-        img: 'images/quantum.webp', fallback: 'radial-gradient(circle at 30% 40%, #0ea5e9 0%, #0c4a6e 40%, #060b14 100%)',
-        seeds: [
-          ['Wave-Particle Duality: Light as Both Wave and Particle', 'How a single photon can pass through two slits simultaneously — and what this tells us about the nature of reality.', '8 min', '20 Nov 2026'],
-          ['Quantum Entanglement: Spooky Action at a Distance', 'Einstein called it spooky action at a distance. Today we know it is real — and it may underpin the fabric of spacetime itself.', '10 min', '15 Nov 2026'],
-          ['Heisenberg\'s Uncertainty Principle Explained', 'Why you can never know both the position and momentum of a particle at the same time — and why this is not a limitation of our instruments.', '7 min', '8 Nov 2026'],
-          ['Quantum Consciousness: Is the Mind a Quantum System?', 'Penrose, Hameroff, and the Orch-OR theory — exploring whether quantum processes in microtubules give rise to conscious experience.', '12 min', '30 Oct 2026'],
-          ['Zero-Point Energy: The Vacuum Is Not Empty', 'Even at absolute zero, quantum fields fluctuate. This residual energy may be the most abundant resource in the universe.', '9 min', '22 Oct 2026'],
-          ['Quantum Field Theory: The Universe as Vibrating Fields', 'Every particle is an excitation of an underlying quantum field. QFT unifies quantum mechanics with special relativity.', '11 min', '1 Dec 2026'],
-          ['Quantum Tunneling: How Particles Pass Through Walls', 'A particle with insufficient energy to overcome a barrier can still appear on the other side, powering nuclear fusion in stars.', '8 min', '5 Dec 2026'],
-          ['The Many-Worlds Interpretation: Every Possibility Exists', 'Hugh Everett\'s radical proposal that every quantum measurement splits the universe into parallel branches.', '10 min', '8 Dec 2026']
-        ]
+        id: "quantum", name: "Quantum Physics",
+        img: "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=900&q=80",
+        desc: "Entanglement, superposition, quantum computing, and spacetime mathematics.",
+        topics: ["Wave-Particle Duality", "Quantum Entanglement", "Superposition Principles", "Quantum Cryptography", "Tunneling Effects", "Zero-Point Energy", "Spin & Magnetic Moments", "Quantum Field Theory", "Planck Scale Geometry", "Quantum Sensing"]
       },
       {
-        id: 'ai', num: '02', name: 'Artificial Intelligence',
-        short: 'Ethical AI, interpretability, and human-aligned systems',
-        desc: 'Advancing transparent, privacy-respecting, and open-source artificial intelligence that amplifies human creativity and ecological stewardship without harm.',
-        img: 'images/ai.webp', fallback: 'radial-gradient(circle at 70% 30%, #7c3aed 0%, #312e81 45%, #060b14 100%)',
-        seeds: [
-          ['AI in Healthcare: Promise, Peril, and the Path Forward', 'From early cancer detection to drug discovery, AI is transforming medicine. Without equity and transparency, these tools risk deepening gaps.', '11 min', '10 Dec 2026'],
-          ['Federated Learning: AI That Respects Privacy', 'Instead of centralizing data, federated learning trains models across distributed devices, putting privacy and sovereignty first.', '9 min', '6 Dec 2026'],
-          ['Can Machines Be Conscious? The Hard Problem Meets AI', 'As AI systems grow more sophisticated, the question of machine consciousness moves from science fiction to serious philosophy.', '13 min', '2 Dec 2026'],
-          ['Why AI Must Be Interpretable: Opening the Black Box', 'A model that cannot explain its decisions is a model that cannot be trusted. Interpretability is not optional — it is ethical.', '9 min', '18 Nov 2026'],
-          ['AI for Biodiversity: How Machine Learning Is Protecting Wildlife', 'From acoustic monitoring of bird populations to satellite deforestation detection, AI is becoming a vital conservation tool.', '11 min', '10 Nov 2026'],
-          ['Bias in AI Systems: Causes, Consequences, and Corrections', 'When training data reflects historical injustice, AI systems amplify it. Understanding algorithmic bias is urgent.', '10 min', '2 Nov 2026'],
-          ['AI and Climate Science: Modeling a Warming World', 'Machine learning is accelerating climate modeling, improving weather prediction, and helping identify tipping points.', '8 min', '25 Oct 2026'],
-          ['The Case for Open-Source AI: Knowledge as a Commons', 'When AI research is locked behind corporate walls, humanity loses. Open models and tools are essential for equity.', '7 min', '18 Oct 2026']
-        ]
+        id: "ai", name: "Artificial Intelligence",
+        img: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=900&q=80",
+        desc: "Deep learning, neuro-symbolic AI, safety alignment, and ethical reasoning.",
+        topics: ["Neural Networks", "Neuro-Symbolic AI", "Transformer Architecture", "Reinforcement Learning", "AI Alignment & Safety", "Computer Vision", "Natural Language Models", "Edge AI Optimization", "Explainable AI", "Autonomous Decision Systems"]
       },
       {
-        id: 'biotech', num: '03', name: 'Biotechnology',
-        short: 'Regenerative science, ethics of gene editing, and living systems',
-        desc: 'Exploring stem cells, CRISPR ethics, mycorrhizal networks, and biomimicry with strict respect for all living beings.',
-        img: 'images/biotech.webp', fallback: 'radial-gradient(circle at 50% 40%, #e11d48 0%, #4c0519 45%, #060b14 100%)',
-        seeds: [
-          ['Stem Cell Frontiers: Regenerating the Human Body', 'From repairing damaged hearts to restoring vision, regenerative medicine is rewriting what is possible in healing.', '11 min', '11 Dec 2026'],
-          ['Mycorrhizal Networks: The Wood Wide Web', 'Beneath every forest floor lies a vast fungal internet connecting trees, sharing nutrients, and transmitting distress signals.', '9 min', '7 Dec 2026'],
-          ['Epigenetics: How Your Environment Rewrites Your Genes', 'Your DNA is not your destiny. Epigenetic modifications triggered by diet, stress, and environment can switch genes on and off.', '10 min', '3 Dec 2026'],
-          ['CRISPR and the Ethics of Editing Life', 'Gene editing technology gives us unprecedented power over the genome — and profound ethical responsibility.', '11 min', '19 Nov 2026'],
-          ['Biomimicry: Learning Engineering from Nature', 'The lotus leaf, the kingfisher\'s beak, spider silk — nature has solved engineering problems we are only beginning to understand.', '9 min', '12 Nov 2026'],
-          ['The Human Microbiome: Trillions of Partners Within', 'You are an ecosystem. The trillions of microorganisms living inside your body shape immunity, mood, and metabolism.', '10 min', '5 Nov 2026'],
-          ['Plant Intelligence: The Wisdom of Roots and Leaves', 'Plants communicate through chemical signals, remember past stresses, and solve spatial problems without a brain.', '8 min', '28 Oct 2026'],
-          ['Synthetic Biology: Designing Life from Scratch', 'Scientists can now write DNA code and insert it into living cells — promising immense benefits and serious questions.', '12 min', '20 Oct 2026']
-        ]
+        id: "biotech", name: "Biotechnology",
+        img: "https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=900&q=80",
+        desc: "Cellular engineering, genomics, CRISPR, and sustainable bio-materials.",
+        topics: ["Gene Editing & CRISPR", "Protein Folding", "mRNA Therapeutics", "Synthetic Biology", "Bio-degradable Polymers", "Cellular Regeneration", "Microbiome Science", "Precision Diagnostics", "Tissue Engineering", "Agricultural Genetics"]
       },
       {
-        id: 'climate', num: '04', name: 'Climate Science',
-        short: 'Carbon balance, renewable transitions, and planetary resilience',
-        desc: 'Understanding Earth\'s atmosphere, glaciers, oceans, and monsoons to build just and low-impact climate solutions.',
-        img: 'images/climate.webp', fallback: 'radial-gradient(circle at 40% 50%, #0284c7 0%, #1e3a8a 45%, #060b14 100%)',
-        seeds: [
-          ['The Renewable Energy Transition: Speed, Scale, and Justice', 'Solar and wind energy are now the cheapest sources of electricity in history, yet transitioning global systems requires justice.', '12 min', '9 Dec 2026'],
-          ['Permafrost Thaw: The Sleeping Giant of Climate Change', 'Beneath the Arctic tundra lies frozen organic matter containing twice as much carbon as the entire atmosphere.', '10 min', '4 Dec 2026'],
-          ['Climate Tipping Points: When Change Becomes Irreversible', 'Some changes in Earth\'s climate system are self-reinforcing and may become impossible to reverse once crossed.', '10 min', '17 Nov 2026'],
-          ['Ocean Acidification: The Other CO2 Problem', 'As oceans absorb atmospheric CO2, they become more acidic, threatening coral reefs, shellfish, and marine food webs.', '9 min', '9 Nov 2026'],
-          ['Monsoon Disruption: When Rain Becomes Unpredictable', 'Billions of people depend on monsoon rains for food and water. Climate change is making these ancient patterns erratic.', '8 min', '1 Nov 2026'],
-          ['Carbon Sequestration: Nature\'s Own Climate Solution', 'Forests, wetlands, and healthy soils are Earth\'s carbon sinks and our most powerful tool for drawing down emissions.', '7 min', '24 Oct 2026'],
-          ['Climate Justice: Who Bears the Burden?', 'Communities least responsible for climate change suffer its worst effects, demanding both ecological and social justice.', '9 min', '19 Oct 2026']
-        ]
+        id: "climate", name: "Climate Change",
+        img: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&q=80",
+        desc: "Atmospheric monitoring, solar energy, carbon capture, and resilience.",
+        topics: ["Solar Microgrids", "Carbon Sequestration", "Ocean Acidification", "Glacier Melt Tracking", "Urban Heat Mitigation", "Rainwater Harvesting", "Soil Carbon Restoration", "Wind Energy Dynamics", "Satellite Climate Sensing", "Circular Economy"]
       },
       {
-        id: 'biodiversity', num: '05', name: 'Biodiversity',
-        short: 'Protecting ecosystems, pollinators, and all living species',
-        desc: 'From urban biodiversity corridors to seed banks and animal cognition, we advocate for a world where every species thrives.',
-        img: 'images/biodiversity.webp', fallback: 'radial-gradient(circle at 50% 50%, #15803d 0%, #14532d 45%, #060b14 100%)',
-        seeds: [
-          ['Urban Biodiversity: Nature in the City', 'With green roofs, wildlife corridors, and native plantings, urban environments can become thriving sanctuaries.', '7 min', '8 Dec 2026'],
-          ['Seed Banks: Preserving the Future of Food', 'The Svalbard Global Seed Vault holds over a million seed varieties from around the world against climate threats.', '8 min', '2 Dec 2026'],
-          ['The Sixth Mass Extinction: What We Are Losing', 'Species are disappearing rapidly — safeguarding habitats today is vital for the future of life on Earth.', '11 min', '16 Nov 2026'],
-          ['The Insect Apocalypse: Why Bugs Matter More Than You Think', 'Insects pollinate crops, decompose waste, and feed birds and fish across the entire food web.', '9 min', '7 Nov 2026'],
-          ['Rewilding: Letting Nature Heal Itself', 'By reintroducing keystone species and reducing human interference, ecosystems recover with remarkable speed.', '10 min', '31 Oct 2026'],
-          ['Coral Reefs: The Rainforests of the Sea', 'Coral reefs cover less than 1% of the ocean floor but support roughly 25% of all marine species.', '8 min', '23 Oct 2026'],
-          ['Animal Cognition: The Inner Lives of Other Minds', 'Elephants grieve, crows use tools, and octopuses dream — revealing deep intelligence across non-human species.', '12 min', '20 Oct 2026']
-        ]
+        id: "biodiversity", name: "Biodiversity",
+        img: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=900&q=80",
+        desc: "Protecting forests, birds, insects, wildlife corridors, and native plants.",
+        topics: ["Avian Migration Patterns", "Pollinator Conservation", "Wetland Ecosystems", "Forest Canopy Ecology", "Medicinal Plant Cataloging", "Wildlife Corridors", "Coral Reef Recovery", "Insect Biodiversity", "Native Tree Reforestation", "Freshwater Species Protection"]
       },
       {
-        id: 'biology', num: '06', name: 'Human Biology',
-        short: 'Neuroscience, immunity, longevity, and mindful health',
-        desc: 'Investigating the human brain, circadian biology, sleep, gut-brain communication, and the science of meditation.',
-        img: 'images/biology.webp', fallback: 'radial-gradient(circle at 60% 40%, #0f766e 0%, #134e4a 45%, #060b14 100%)',
-        seeds: [
-          ['The Immune System: Intelligence Without a Brain', 'Your immune system learns, remembers, and adapts — all without a single neuron.', '10 min', '11 Dec 2026'],
-          ['The Science of Longevity: Why Some People Live to 100', 'Blue Zones share common patterns: plant-rich diets, strong social bonds, purposeful living, and movement.', '11 min', '7 Dec 2026'],
-          ['Circadian Rhythms: Living in Sync with the Sun', 'Every cell in your body runs on a 24-hour clock synchronized to light and darkness.', '8 min', '1 Dec 2026'],
-          ['Neuroplasticity: The Brain That Rewires Itself', 'Through experience, learning, and practice, neural pathways are constantly formed and reformed throughout life.', '9 min', '14 Nov 2026'],
-          ['Sleep Science: Why Rest Is Not Optional', 'During sleep, the brain clears toxins, consolidates memories, and repairs cellular pathways.', '10 min', '6 Nov 2026'],
-          ['The Gut-Brain Axis: Your Second Brain', 'The enteric nervous system in your gut contains about 500 million neurons communicating directly with the brain.', '11 min', '29 Oct 2026'],
-          ['Epigenetics: How Experience Shapes Inheritance', 'Trauma, nutrition, and environment leave chemical marks on DNA that can influence future generations.', '9 min', '22 Oct 2026'],
-          ['The Neuroscience of Meditation: What Stillness Does to the Brain', 'Long-term meditators show measurable differences in brain structure, stress regulation, and focus.', '10 min', '17 Oct 2026']
-        ]
+        id: "human", name: "Human Biology",
+        img: "https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&fit=crop&w=900&q=80",
+        desc: "Neuroscience, immunology, physiology, circadian health, and wellness.",
+        topics: ["Neuroplasticity", "Immune Cell Signaling", "Circadian Rhythm Science", "Gut-Brain Axis", "Metabolic Health", "Sleep Architecture", "Mindfulness & Cortisol", "Cardiovascular Physiology", "Cellular Aging", "Nutritional Biochemistry"]
       },
       {
-        id: 'social', num: '07', name: 'Social Impact',
-        short: 'Open education, community resilience, and compassionate society',
-        desc: 'Translating science into free education, shelter, food sovereignty, mental health support, and equitable digital access.',
-        img: 'images/social.webp', fallback: 'radial-gradient(circle at 50% 30%, #0369a1 0%, #1e293b 50%, #060b14 100%)',
-        seeds: [
-          ['Trauma-Informed Communities: Healing at Scale', 'Approaches in schools, hospitals, and neighborhoods that foster safety, empathy, and long-term recovery.', '10 min', '10 Dec 2026'],
-          ['Education Equity: Learning as a Human Right', 'Closing gaps in quality education across class, gender, and geography is both a moral and practical imperative.', '9 min', '6 Dec 2026'],
-          ['Universal Basic Income: What the Evidence Shows', 'Pilot studies show people often work more creatively and children perform better in school under stable support.', '12 min', '3 Dec 2026'],
-          ['Open Knowledge: Why Science Must Be Free', 'When research is locked behind paywalls, only the wealthy benefit. Open access makes knowledge a global commons.', '8 min', '13 Nov 2026'],
-          ['The Digital Divide: Technology\'s Unfinished Promise', 'Expanding reliable internet access is essential for modern education, healthcare, and economic participation.', '9 min', '4 Nov 2026'],
-          ['Community Science: Research Belongs to Everyone', 'Citizen science projects generate rich datasets on birds, air quality, and health while building literacy.', '7 min', '27 Oct 2026'],
-          ['The Global Mental Health Crisis: Scale, Causes, and Solutions', 'Addressing depression and anxiety worldwide requires greater compassion, funding, and community care.', '11 min', '21 Oct 2026'],
-          ['Food Sovereignty: The Right to Feed Yourself', 'Reclaiming nutritious, locally resilient food systems rooted in dignity and sustainability.', '10 min', '16 Oct 2026']
-        ]
+        id: "social", name: "Social Impact",
+        img: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=80",
+        desc: "Open education, digital literacy, rural innovation, and human welfare.",
+        topics: ["Open-Access Science", "Rural Digital Literacy", "Youth Mentorship", "Accessible Healthcare", "Animal Welfare Outreach", "Community Clean Water", "Ethical Tech Policy", "Sustainable Farming Support", "Science in Local Languages", "Grassroots Innovation"]
       }
     ];
 
-    // =========================================
-    // GENERATE 1,015 ARTICLES (145 PER DOMAIN)
-    // =========================================
-    const ARTICLES = [];
-    const SERIES = ['Field Study', 'Research Note', 'Open Review', 'Conceptual Paper', 'Applied Analysis'];
-    let aId = 1;
-    DOMAINS.forEach(d => {
-      // Real featured articles from screenshots first
-      d.seeds.forEach(s => {
-        ARTICLES.push({
-          id: aId++, domainId: d.id, domainName: d.name,
-          title: s[0], summary: s[1], readTime: s[2], date: s[3],
-          code: `PRF-2026-${String(aId - 1).padStart(4, '0')}`, featured: true
+    /* ============================================================
+       SECTION 3: VOLUNTEER_ROLES (Unique Roles)
+       ============================================================ */
+    const VOLUNTEER_ROLES = [
+      { title: "1. Scientific Literature Reviewer", desc: "Summarize peer-reviewed papers in clear English or Hindi." },
+      { title: "2. Field Biodiversity Observer", desc: "Document local birds, insects, plants, and ecosystem shifts." },
+      { title: "3. Web & Frontend Developer", desc: "Enhance HTML, CSS, JavaScript accessibility and mobile speed." },
+      { title: "4. AI & Data Contributor", desc: "Organize open datasets and create clean visual charts." },
+      { title: "5. Climate Awareness Educator", desc: "Run local workshops on water saving and clean energy." },
+      { title: "6. Hindi–English Translator", desc: "Translate research notes so rural students can learn easily." },
+      { title: "7. Visual Media Creator", desc: "Design educational banners, diagrams, and short GIF clips." },
+      { title: "8. Community Outreach Coordinator", desc: "Connect schools, colleges, and nature groups with Psyconix." }
+    ];
+
+    /* ============================================================
+       SECTION 4: 1,050 ARTICLES GENERATOR (7 Domains x 150 Articles)
+       ============================================================ */
+    const RESEARCH_ANGLES = [
+      "Foundational Overview", "Experimental Evidence", "Mathematical Modeling",
+      "Real-World Applications", "Ethical & Social Implications", "Historical Context",
+      "Recent Breakthroughs", "Open Challenges", "Field Study Perspective",
+      "Interdisciplinary Links", "Future Roadmap", "Systems Analysis",
+      "Sustainability Impact", "Educational Guide", "Comparative Review"
+    ];
+
+    const ALL_ARTICLES = [];
+    let globalId = 1;
+    DOMAINS.forEach(domain => {
+      domain.topics.forEach((topic, tIdx) => {
+        RESEARCH_ANGLES.forEach((angle, aIdx) => {
+          ALL_ARTICLES.push({
+            id: globalId++,
+            domainId: domain.id,
+            domainName: domain.name,
+            title: `${topic}: ${angle}`,
+            summary: `Research Note #${globalId - 1} in ${domain.name} examining ${topic.toLowerCase()} through the lens of ${angle.toLowerCase()}.`,
+            content: [
+              `This open-access note explores ${topic} under the Psyconix ${domain.name} division, specifically focusing on ${angle.toLowerCase()}.`,
+              `Key Objective: To bridge conceptual understanding with practical, compassionate applications that benefit humanity, animals, birds, and the broader environment.`,
+              `Methodological Lens: We examine how ${topic.toLowerCase()} interacts with neighboring disciplines—combining analytical rigor with clear, accessible communication for independent learners.`,
+              `Next Steps for Contributors: Volunteers and researchers interested in expanding Note #${globalId - 1} can email help@psyconix.org with citations, field observations, or code examples.`
+            ]
+          });
         });
       });
-      // Remaining articles to reach 145 per domain = 1,015 total
-      const remaining = 145 - d.seeds.length;
-      for (let i = 1; i <= remaining; i++) {
-        const base = d.seeds[(i - 1) % d.seeds.length];
-        const sType = SERIES[i % SERIES.length];
-        const topic = base[0].split(':')[0];
-        const year = i <= 65 ? 2026 : 2025;
-        ARTICLES.push({
-          id: aId++, domainId: d.id, domainName: d.name,
-          title: `${topic} — ${sType} ${i}: Open Pathways & Verification`,
-          summary: `${base[1]} (Extended open-access monograph #${i} in the ${d.name} series.)`,
-          readTime: `${6 + (i % 7)} min`, date: `${(i % 27) + 1} ${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][i % 12]} ${year}`,
-          code: `PRF-${year}-${String(aId - 1).padStart(4, '0')}`, featured: false
-        });
-      }
     });
 
-    // =========================================
-    // QUICK LINKS (27 ITEMS — EACH OPENS RICH 20-SECTION PAGE!)
-    // =========================================
-    const QUICK_LINKS = [
-      ['home', 'Home'], ['research', 'Research'], ['research', 'Domains'], ['articles', 'Articles'],
-      ['about', 'About'], ['mission', 'Mission'], ['team', 'Team'], ['programs', 'Programs'],
-      ['community', 'Community'], ['volunteer', 'Volunteer'], ['fellowship', 'Fellowship'],
-      ['donate', 'Donate'], ['careers', 'Careers'], ['events', 'Events'], ['news', 'News'],
-      ['newsletter', 'Newsletter'], ['faq', 'FAQ'], ['glossary', 'Glossary'],
-      ['open-access', 'Open Access'], ['open-data', 'Open Data'], ['ethics', 'Ethics'],
-      ['contact', 'Contact'], ['privacy', 'Privacy Policy'], ['terms', 'Terms of Use'],
-      ['accessibility', 'Accessibility'], ['cookies', 'Cookies'], ['disclaimer', 'Disclaimer']
-    ];
-
-    const qGrid = document.getElementById('quickLinksGrid');
-    QUICK_LINKS.forEach(([key, label]) => {
-      const b = document.createElement('button');
-      b.textContent = label;
-      b.onclick = () => navigate(key);
-      qGrid.appendChild(b);
+    // Render Social Links
+    const socialContainer = document.getElementById("socialLinksContainer");
+    SOCIAL_LINKS.forEach(item => {
+      const a = document.createElement("a");
+      a.href = item.url; a.textContent = item.name; a.className = "social-link";
+      if (!item.url.startsWith("mailto:")) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
+      socialContainer.appendChild(a);
     });
 
-    // Helper for toggle mobile menu
-    function toggleMenu(open) {
-      document.getElementById('mobileMenu').classList.toggle('open', open);
-    }
+    // Render 7 Highlighted Domains + Populate Filter Dropdown
+    const domainsContainer = document.getElementById("domainsContainer");
+    const domainFilter = document.getElementById("domainFilter");
+    DOMAINS.forEach((d, idx) => {
+      const opt = document.createElement("option");
+      opt.value = d.id; opt.textContent = `${d.name} (150 Articles)`;
+      domainFilter.appendChild(opt);
 
-    // Navigation Engine
-    const app = document.getElementById('app');
-    let currentFilter = 'all';
-
-    function navigate(page, param = 1) {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      if (page === 'home') return renderHome();
-      if (page === 'research') return renderResearch();
-      if (page === 'articles') return renderArticles('all', '', param);
-      if (page === 'domain') return renderDomain(param, 1);
-      if (page === 'about') return renderAbout();
-      if (page === 'mission') return renderMission();
-      if (page === 'team') return renderTeam();
-      if (page === 'programs') return renderPrograms();
-      if (page === 'community') return renderCommunity();
-      if (page === 'contact') return renderContact();
-      // Any other Quick Link opens a rich 20-section guide page
-      renderQuickLinkPage(page);
-    }
-
-    // =========================================
-    // HOME VIEW
-    // =========================================
-    function renderHome() {
-      app.innerHTML = `
-        <section class="hero">
-          <div class="hero-banner-box">
-            <svg class="logo-svg" viewBox="0 0 100 100" fill="none">
-              <ellipse cx="50" cy="50" rx="42" ry="18" stroke="#8b5cf6" stroke-width="3" transform="rotate(30 50 50)"/>
-              <ellipse cx="50" cy="50" rx="42" ry="18" stroke="#14b8a6" stroke-width="3" transform="rotate(-30 50 50)"/>
-              <path d="M12 50 Q 25 32, 38 50 T 62 50 T 88 50" stroke="#e2e8f0" stroke-width="3.5" fill="none"/>
-            </svg>
-            <div style="text-align:left;">
-              <div class="logo-text" style="font-size:1.25rem;">PSYCONIX</div>
-              <span class="logo-sub">RESEARCH FOUNDATION</span>
-            </div>
-          </div>
-          <span class="eyebrow">ATOMIC MOTION • PSYCONIX RESEARCH FOUNDATION</span>
-          <div class="hero-dots">
-            <span><span class="dot" style="background:var(--cyan);"></span>Consciousness</span>
-            <span><span class="dot" style="background:var(--purple);"></span>Cognition</span>
-            <span><span class="dot" style="background:var(--gold);"></span>Discovery</span>
-          </div>
-          <div style="max-width:720px;margin:0 auto;text-align:left;">
-            <span class="eyebrow">SCIENCE IN MOTION</span>
-            <h1 class="section-title">The Universe, Alive</h1>
-            <p class="section-sub">From subatomic particles to planetary systems — the phenomena we study, rendered in motion. Every frame is a reminder of why this work matters.</p>
-          </div>
-          <div class="motion-grid">
-            <div class="motion-card" onclick="renderDomain('quantum', 1)">
-              <canvas id="c-atom"></canvas>
-              <span class="num-badge">01</span>
-              <div class="motion-overlay">
-                <span class="live-badge">● LIVE</span>
-                <div style="text-align:left;">
-                  <span class="eyebrow" style="margin-bottom:0.2rem;font-size:0.65rem;">ELECTRONS, PROTONS &amp; NEUTRONS IN QUANTUM ORBIT</span>
-                  <h3 class="serif" style="color:#fff;">Atomic Motion</h3>
-                </div>
-              </div>
-            </div>
-            <div class="motion-card" onclick="renderDomain('biotech', 1)">
-              <canvas id="c-dna"></canvas>
-              <span class="num-badge">02</span>
-              <div class="motion-overlay">
-                <span class="live-badge">● LIVE</span>
-                <div style="text-align:left;">
-                  <span class="eyebrow" style="margin-bottom:0.2rem;font-size:0.65rem;">THE DOUBLE HELIX — BLUEPRINT OF ALL LIFE</span>
-                  <h3 class="serif" style="color:#fff;">DNA Helix</h3>
-                </div>
-              </div>
-            </div>
-            <div class="motion-card" onclick="renderDomain('ai', 1)">
-              <canvas id="c-nn"></canvas>
-              <span class="num-badge">03</span>
-              <div class="motion-overlay">
-                <span class="live-badge">● LIVE</span>
-                <div style="text-align:left;">
-                  <span class="eyebrow" style="margin-bottom:0.2rem;font-size:0.65rem;">ARTIFICIAL INTELLIGENCE LEARNING IN REAL TIME</span>
-                  <h3 class="serif" style="color:#fff;">Neural Network</h3>
-                </div>
-              </div>
-            </div>
-            <div class="motion-card" onclick="renderDomain('climate', 1)">
-              <canvas id="c-earth"></canvas>
-              <span class="num-badge">04</span>
-              <div class="motion-overlay">
-                <span class="live-badge">● LIVE</span>
-                <div style="text-align:left;">
-                  <span class="eyebrow" style="margin-bottom:0.2rem;font-size:0.65rem;">EARTH — THE HOME WE ARE COMMITTED TO PROTECT</span>
-                  <h3 class="serif" style="color:#fff;">Our Planet</h3>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section class="section">
-          <span class="eyebrow">FIELDS OF INQUIRY</span>
-          <h2 class="section-title">Seven Domains, One Mission</h2>
-          <p class="section-sub">Each field of research is a lens through which we examine the world — and a tool for making it better for every living being that calls this planet home. Click any domain to explore 145 articles (1,015 total).</p>
-          <div class="domains-grid">
-            ${DOMAINS.map((d, idx) => `
-              <div class="domain-card ${idx === 0 ? 'tall' : idx === 6 ? 'wide' : ''}"
-                   style="background-image:url('${d.img}'), ${d.fallback};"
-                   onclick="renderDomain('${d.id}', 1)">
-                <span class="d-num">${d.num}</span>
-                <div>
-                  <div class="d-title">${d.name}</div>
-                  <span class="d-explore">145 Articles • Explore →</span>
-                </div>
-              </div>
-            `).join('')}
-          </div>
-        </section>
-
-        <section class="section" style="text-align:center;">
-          <span class="eyebrow">OPEN ACCESS</span>
-          <h2 class="section-title">Latest from the Lab</h2>
-          <p class="section-sub" style="margin:0 auto 1.2rem;">Research notes, articles, and announcements — freely available to every curious mind. We charge no fees and seek no commercial advantage.</p>
-          <div class="hero-dots" style="margin-bottom:1.8rem;">
-            <span><span class="dot" style="background:var(--teal);"></span>100% Open Access</span>
-            <span><span class="dot" style="background:var(--teal);"></span>Zero Paywalls</span>
-            <span><span class="dot" style="background:var(--teal);"></span>Non-Commercial</span>
-            <span><span class="dot" style="background:var(--teal);"></span>Community Governed</span>
-            <span><span class="dot" style="background:var(--teal);"></span>Free Forever</span>
-          </div>
-          <button class="btn-teal" onclick="navigate('articles', 1)">Browse All 1,015 Articles →</button>
-        </section>
-
-        <section class="section">
-          <div class="grid-cards">
-            <div class="card">
-              <span class="tag" style="color:#f472b6;border-color:rgba(244,114,182,0.3);background:rgba(244,114,182,0.1);">♥ Humanity First</span>
-              <p>Every research project, publication, and line of code we write is in service of human beings — everywhere, regardless of wealth or background.</p>
-            </div>
-            <div class="card">
-              <span class="tag">🌿 All Living Beings</span>
-              <p>Animals, birds, insects, and every creature that breathes and feels — their welfare is inseparable from ours.</p>
-            </div>
-            <div class="card">
-              <span class="tag tag-purple">🌍 Nature &amp; the Planet</span>
-              <p>The Earth is not a resource to be consumed — it is a living system of which we are a part. Every ecosystem we preserve is a gift to the future.</p>
-            </div>
-            <div class="card">
-              <span class="tag tag-gold">★ Selfless Love &amp; Harmony</span>
-              <p>Our work is guided not by profit, but by unconditional, selfless, and universal compassion.</p>
-            </div>
-          </div>
-        </section>
-
-        <section class="section">
-          <div class="card" style="background:linear-gradient(120deg, rgba(16,24,41,0.9), rgba(20,184,166,0.12));border-color:rgba(20,184,166,0.28);padding:2.2rem;">
-            <span class="eyebrow">EVERY LIFE MATTERS</span>
-            <h2 class="serif" style="font-size:1.9rem;color:#fff;margin-bottom:0.7rem;">Science in service of all creatures — great and small.</h2>
-            <p style="color:#cbd5e1;max-width:650px;">From the smallest insect to the largest whale, every living being shares this planet with us. Our research reflects a deep commitment to their flourishing.</p>
-          </div>
-        </section>
-
-        <section class="section">
-          <span class="eyebrow">OUR VISION FOR THE WORLD</span>
-          <h2 class="section-title">Beyond Research — A Living Mission</h2>
-          <div class="grid-cards">
-            <div class="card"><span class="tag tag-gold">In Planning</span><h3>Physical Research Centers</h3><p>Open, accessible labs and libraries in cities and rural areas where curious minds collaborate without barriers.</p></div>
-            <div class="card"><span class="tag tag-purple">In Vision</span><h3>Shelter for All</h3><p>Warm, dignified, and free community shelters for those without a home, especially in harsh seasons.</p></div>
-            <div class="card"><span class="tag tag-purple">In Vision</span><h3>Free Food for Everyone</h3><p>Community kitchens and distribution networks rooted in compassion, serving nutritious meals to anyone in need.</p></div>
-            <div class="card"><span class="tag">Active</span><h3>Open Education</h3><p>Publishing all research openly and building free learning programs accessible to every child and adult on Earth.</p></div>
-          </div>
-          <div class="quote-box" style="text-align:center;">
-            <p>"Science without compassion is incomplete. We exist to close that gap — one center, one meal, one discovery at a time."</p>
-            <strong style="color:var(--teal);">Ravi Kumar</strong>
-            <div style="font-size:0.82rem;color:var(--muted);">Founder, Psyconix Research Foundation</div>
-          </div>
-          <div style="text-align:center;">
-            <button class="btn-teal" onclick="navigate('community')">Join Our Mission →</button>
-          </div>
-        </section>
-      `;
-      startCanvasAnimations();
-    }
-
-    // =========================================
-    // LIVE CANVAS ANIMATIONS (ZERO EXTERNAL FILES NEEDED)
-    // =========================================
-    function startCanvasAnimations() {
-      const setup = id => {
-        const c = document.getElementById(id);
-        if (!c) return null;
-        c.width = c.offsetWidth || 300;
-        c.height = c.offsetHeight || 270;
-        return { c, ctx: c.getContext('2d') };
-      };
-      const atom = setup('c-atom'), dna = setup('c-dna'), nn = setup('c-nn'), earth = setup('c-earth');
-      let t = 0;
-      function tick() {
-        t += 0.025;
-        if (atom && document.getElementById('c-atom')) {
-          const { c, ctx } = atom; ctx.clearRect(0,0,c.width,c.height);
-          const cx = c.width/2, cy = c.height/2;
-          [0, 1.05, 2.1].forEach((rot, i) => {
-            ctx.save(); ctx.translate(cx, cy); ctx.rotate(rot + t*0.2);
-            ctx.strokeStyle = ['#f97316','#8b5cf6','#ec4899'][i]; ctx.lineWidth = 2.2;
-            ctx.beginPath(); ctx.ellipse(0,0,85,32,0,0,Math.PI*2); ctx.stroke();
-            const ex = Math.cos(t*(1.4+i*0.3))*85, ey = Math.sin(t*(1.4+i*0.3))*32;
-            ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.arc(ex,ey,5,0,Math.PI*2); ctx.fill();
-            ctx.restore();
-          });
-          ctx.fillStyle = '#fb923c'; ctx.beginPath(); ctx.arc(cx,cy,9,0,Math.PI*2); ctx.fill();
-        }
-        if (dna && document.getElementById('c-dna')) {
-          const { c, ctx } = dna; ctx.clearRect(0,0,c.width,c.height);
-          for (let i = 0; i < 18; i++) {
-            const x = 25 + i * ((c.width-50)/17);
-            const y1 = c.height/2 + Math.sin(t + i*0.45)*55;
-            const y2 = c.height/2 - Math.sin(t + i*0.45)*55;
-            ctx.strokeStyle = 'rgba(148,163,184,0.35)'; ctx.beginPath(); ctx.moveTo(x,y1); ctx.lineTo(x,y2); ctx.stroke();
-            ctx.fillStyle = '#60a5fa'; ctx.beginPath(); ctx.arc(x,y1,4,0,Math.PI*2); ctx.fill();
-            ctx.fillStyle = '#e2e8f0'; ctx.beginPath(); ctx.arc(x,y2,4,0,Math.PI*2); ctx.fill();
-          }
-        }
-        if (nn && document.getElementById('c-nn')) {
-          const { c, ctx } = nn; ctx.clearRect(0,0,c.width,c.height);
-          const layers = [4,6,6,3], pts = [];
-          layers.forEach((n,li) => {
-            const col = [];
-            for (let i=0;i<n;i++) col.push({ x: 40 + li*((c.width-80)/3), y: (c.height/(n+1))*(i+1) });
-            pts.push(col);
-          });
-          for (let l=0;l<pts.length-1;l++) pts[l].forEach((p,pi) => pts[l+1].forEach((q,qi) => {
-            ctx.strokeStyle = (pi+qi+Math.floor(t*3))%5===0 ? 'rgba(34,211,238,0.65)' : 'rgba(148,163,184,0.12)';
-            ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(q.x,q.y); ctx.stroke();
-          }));
-          pts.flat().forEach(p => { ctx.fillStyle = '#f59e0b'; ctx.beginPath(); ctx.arc(p.x,p.y,3.5,0,Math.PI*2); ctx.fill(); });
-        }
-        if (earth && document.getElementById('c-earth')) {
-          const { c, ctx } = earth; ctx.clearRect(0,0,c.width,c.height);
-          const cx=c.width/2, cy=c.height/2, r=68;
-          const g = ctx.createRadialGradient(cx-22,cy-20,10,cx,cy,r);
-          g.addColorStop(0,'#38bdf8'); g.addColorStop(0.55,'#0369a1'); g.addColorStop(1,'#020617');
-          ctx.fillStyle=g; ctx.beginPath(); ctx.arc(cx,cy,r,0,Math.PI*2); ctx.fill();
-          ctx.strokeStyle='rgba(56,189,248,0.4)'; ctx.lineWidth=3; ctx.beginPath(); ctx.arc(cx,cy,r+4,0,Math.PI*2); ctx.stroke();
-        }
-        if (document.getElementById('c-atom')) requestAnimationFrame(tick);
-      }
-      tick();
-    }
-
-    // =========================================
-    // RESEARCH / DOMAINS VIEW
-    // =========================================
-    function renderResearch() {
-      app.innerHTML = `
-        <span class="eyebrow">RESEARCH</span>
-        <h1 class="section-title">Seven Lenses on One World</h1>
-        <p class="section-sub">Our research programs span quantum physics to social impact — united by a single purpose: understanding the universe well enough to protect it.</p>
-        <div class="grid-cards">
-          ${DOMAINS.map(d => `
-            <div class="card clickable" onclick="renderDomain('${d.id}', 1)">
-              <span class="tag">${d.num} • 145 Articles</span>
-              <h3>${d.name}</h3>
-              <p>${d.short}</p>
-              <div class="card-meta"><span>Explore domain →</span></div>
-            </div>
-          `).join('')}
+      const card = document.createElement("div");
+      card.className = "domain-card";
+      card.innerHTML = `
+        <div class="visual-frame">
+          <img class="motion-img ${idx % 2 === 0 ? 'rotate-glow' : ''}" src="${d.img}" alt="${d.name}" loading="lazy" />
+        </div>
+        <div class="domain-content">
+          <div class="domain-tag">Domain 0${idx + 1} • 150 Articles</div>
+          <h3>${d.name}</h3>
+          <p>${d.desc}</p>
+          <button class="read-btn" onclick="filterByDomain('${d.id}')">Open 150 Articles →</button>
         </div>
       `;
+      domainsContainer.appendChild(card);
+    });
+
+    // Render Volunteer Roles
+    const volunteerContainer = document.getElementById("volunteerContainer");
+    VOLUNTEER_ROLES.forEach(r => {
+      const box = document.createElement("div");
+      box.className = "vol-card";
+      box.innerHTML = `<h4>${r.title}</h4><p>${r.desc}</p>`;
+      volunteerContainer.appendChild(box);
+    });
+
+    // Pagination & Filtering for 1,050 Articles
+    let currentPage = 1;
+    const perPage = 12;
+    let filteredArticles = [...ALL_ARTICLES];
+
+    function renderArticles() {
+      const container = document.getElementById("articlesContainer");
+      const total = filteredArticles.length;
+      const totalPages = Math.max(1, Math.ceil(total / perPage));
+      if (currentPage > totalPages) currentPage = totalPages;
+
+      const start = (currentPage - 1) * perPage;
+      const slice = filteredArticles.slice(start, start + perPage);
+
+      document.getElementById("articleCount").textContent = `Showing ${slice.length} of ${total} matching research articles`;
+      document.getElementById("pageInfo").textContent = `Page ${currentPage} of ${totalPages}`;
+      document.getElementById("prevPage").disabled = currentPage === 1;
+      document.getElementById("nextPage").disabled = currentPage === totalPages;
+
+      container.innerHTML = slice.map(a => `
+        <div class="article-card">
+          <div class="article-meta">#${a.id} • ${a.domainName}</div>
+          <h4>${a.title}</h4>
+          <p>${a.summary}</p>
+          <button class="read-btn" onclick="openArticle(${a.id})">Read Article</button>
+        </div>
+      `).join("");
     }
 
-    // =========================================
-    // DOMAIN VIEW (145 ARTICLES WITH PAGINATION)
-    // =========================================
-    function renderDomain(domainId, page = 1) {
-      const d = DOMAINS.find(x => x.id === domainId);
-      const list = ARTICLES.filter(a => a.domainId === domainId);
-      const perPage = 12, totalPages = Math.ceil(list.length / perPage);
-      const slice = list.slice((page - 1) * perPage, page * perPage);
-      app.innerHTML = `
-        <button class="btn-outline" style="margin-bottom:1.2rem;" onclick="navigate('research')">← All Domains</button>
-        <div class="card" style="background-image:url('${d.img}'), ${d.fallback};background-size:cover;padding:2rem;margin-bottom:1.8rem;position:relative;overflow:hidden;">
-          <div style="position:absolute;inset:0;background:rgba(6,11,20,0.72);"></div>
-          <div style="position:relative;z-index:1;">
-            <span class="eyebrow">DOMAIN ${d.num} • ${list.length} ARTICLES</span>
-            <h1 class="section-title">${d.name}</h1>
-            <p style="color:#e2e8f0;max-width:720px;">${d.desc}</p>
-          </div>
-        </div>
-        <div class="grid-cards">
-          ${slice.map(a => `
-            <div class="card clickable" onclick="openArticle(${a.id})">
-              <span class="tag">${a.code}</span>
-              <h3>${a.title}</h3>
-              <p>${a.summary}</p>
-              <div class="card-meta"><span>⏱ ${a.readTime}</span><span>📅 ${a.date}</span></div>
-            </div>
-          `).join('')}
-        </div>
-        <div class="pagination">
-          <button class="btn-outline" ${page <= 1 ? 'disabled style="opacity:0.4;"' : `onclick="renderDomain('${domainId}', ${page - 1})"`}>← Prev</button>
-          <span style="color:var(--muted);font-size:0.88rem;">Page <strong>${page}</strong> of <strong>${totalPages}</strong> (${list.length} articles)</span>
-          <button class="btn-outline" ${page >= totalPages ? 'disabled style="opacity:0.4;"' : `onclick="renderDomain('${domainId}', ${page + 1})"`}>Next →</button>
-        </div>
-      `;
+    function applyFilters() {
+      const query = document.getElementById("searchInput").value.toLowerCase();
+      const dom = document.getElementById("domainFilter").value;
+      filteredArticles = ALL_ARTICLES.filter(a => {
+        const matchDom = dom === "ALL" || a.domainId === dom;
+        const matchText = a.title.toLowerCase().includes(query) || a.summary.toLowerCase().includes(query) || a.domainName.toLowerCase().includes(query);
+        return matchDom && matchText;
+      });
+      currentPage = 1;
+      renderArticles();
     }
 
-    // =========================================
-    // ALL 1,015 PUBLICATIONS ARCHIVE
-    // =========================================
-    function renderArticles(filter = 'all', query = '', page = 1) {
-      currentFilter = filter;
-      const q = (query || '').trim().toLowerCase();
-      let list = ARTICLES;
-      if (filter !== 'all') list = list.filter(a => a.domainId === filter);
-      if (q) list = list.filter(a => a.title.toLowerCase().includes(q) || a.summary.toLowerCase().includes(q) || a.domainName.toLowerCase().includes(q) || a.code.toLowerCase().includes(q));
-      const perPage = 12, totalPages = Math.max(1, Math.ceil(list.length / perPage));
-      const safePage = Math.min(Math.max(1, page), totalPages);
-      const slice = list.slice((safePage - 1) * perPage, safePage * perPage);
+    window.filterByDomain = function(domainId) {
+      document.getElementById("domainFilter").value = domainId;
+      applyFilters();
+      document.getElementById("articles").scrollIntoView({ behavior: "smooth" });
+    };
 
-      app.innerHTML = `
-        <span class="eyebrow">OPEN ACCESS RESEARCH</span>
-        <h1 class="section-title">All Publications</h1>
-        <p class="section-sub">${ARTICLES.length} articles across 7 research domains — free, open, and written for everyone.</p>
-        <div class="search-box">
-          <input type="text" id="pubSearch" value="${query}" placeholder="Search articles, topics, or domains..." onkeydown="if(event.key==='Enter') renderArticles('${filter}', this.value, 1)" />
-          <button class="btn-teal" onclick="renderArticles('${filter}', document.getElementById('pubSearch').value, 1)">Search</button>
-        </div>
-        <div class="pills-row">
-          <button class="pill-btn ${filter === 'all' ? 'active' : ''}" onclick="renderArticles('all', '${query}', 1)">All (${ARTICLES.length})</button>
-          ${DOMAINS.map(d => `<button class="pill-btn ${filter === d.id ? 'active' : ''}" onclick="renderArticles('${d.id}', '${query}', 1)">${d.name} (145)</button>`).join('')}
-        </div>
-        <p style="color:var(--muted);font-size:0.84rem;margin-bottom:1rem;">Showing ${list.length} articles</p>
-        <div class="grid-cards">
-          ${slice.map(a => `
-            <div class="card clickable" onclick="openArticle(${a.id})">
-              <span class="tag">${a.domainName}</span>
-              <h3>${a.title}</h3>
-              <p>${a.summary}</p>
-              <div class="card-meta"><span>⏱ ${a.readTime}</span><span>📅 ${a.date}</span></div>
-            </div>
-          `).join('')}
-        </div>
-        <div class="pagination">
-          <button class="btn-outline" ${safePage <= 1 ? 'disabled style="opacity:0.4;"' : `onclick="renderArticles('${filter}', '${query}', ${safePage - 1})"`}>← Prev</button>
-          <span style="color:var(--muted);font-size:0.88rem;">Page <strong>${safePage}</strong> of <strong>${totalPages}</strong></span>
-          <button class="btn-outline" ${safePage >= totalPages ? 'disabled style="opacity:0.4;"' : `onclick="renderArticles('${filter}', '${query}', ${safePage + 1})"`}>Next →</button>
-        </div>
-      `;
-    }
+    window.openArticle = function(id) {
+      const a = ALL_ARTICLES.find(x => x.id === id);
+      if (!a) return;
+      document.getElementById("modalMeta").textContent = `Research Note #${a.id} • ${a.domainName}`;
+      document.getElementById("modalTitle").textContent = a.title;
+      document.getElementById("modalBody").innerHTML = a.content.map(p => `<p>${p}</p>`).join("");
+      document.getElementById("articleModal").style.display = "flex";
+    };
 
-    // =========================================
-    // FULL ARTICLE READER VIEW
-    // =========================================
-    function openArticle(id) {
-      const a = ARTICLES.find(x => x.id === id) || ARTICLES[0];
-      const prev = ARTICLES.find(x => x.id === id - 1);
-      const next = ARTICLES.find(x => x.id === id + 1);
-      const related = ARTICLES.filter(x => x.domainId === a.domainId && x.id !== a.id).slice(0, 3);
-      app.innerHTML = `
-        <article class="reader">
-          <div class="breadcrumb">
-            <span onclick="navigate('home')">Home</span> ›
-            <span onclick="navigate('research')">Domains</span> ›
-            <span onclick="renderDomain('${a.domainId}', 1)">${a.domainName}</span> ›
-            ${a.title.slice(0, 32)}...
-          </div>
-          <h1>${a.title}</h1>
-          <p class="reader-lead">${a.summary}</p>
-          <div class="reader-meta">
-            <span>⏱ ${a.readTime} read</span>
-            <span>📅 ${a.date}</span>
-            <span class="tag" style="margin:0;">Open Access</span>
-            <span class="tag tag-purple" style="margin:0;">CC BY 4.0</span>
-          </div>
-          <div class="reader-body">
-            <p>This publication is part of the <strong>Psyconix Research Foundation</strong> open-access series in <em>${a.domainName}</em> (Archive ID: ${a.code}). Every paper in our archive is created to share rigorous scientific curiosity freely, without paywalls or commercial barriers.</p>
-            <h3>1. Core Inquiry &amp; Context</h3>
-            <p>${a.summary} Understanding this phenomenon encourages us to examine our assumptions carefully — recognizing that nature, life, and physics are far more interconnected than everyday observation suggests.</p>
-            <h3>2. Methodology &amp; Open Framework</h3>
-            <p>Independent research at Psyconix emphasizes reproducible principles, clear definitions, and ethical restraint. Every observation is evaluated for both empirical plausibility and real-world impact on humanity, animals, and ecosystems.</p>
-            <h3>3. Collaboration &amp; Contribution</h3>
-            <p>If you have questions, insights, or would like to contribute to this research area, please reach out directly at <a href="mailto:help@psyconix.org" style="color:var(--cyan);">help@psyconix.org</a>. We welcome collaboration from researchers, students, and curious minds everywhere.</p>
-          </div>
-          <div class="cite-box">
-            <strong>Published by Psyconix Research Foundation</strong> • Open Access • Non-Commercial<br/>
-            Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).<br/><br/>
-            Cite as: Psyconix Research Foundation. (2026). <em>${a.title}</em>. Psyconix Open Access Research Series. https://psyconix.org/domain/${a.domainId}/${a.code.toLowerCase()}
-          </div>
-          <h3 style="color:#fff;margin-bottom:0.8rem;font-size:1rem;letter-spacing:0.12em;">RELATED RESEARCH</h3>
-          <div class="grid-cards" style="margin-bottom:1.5rem;">
-            ${related.map(r => `
-              <div class="card clickable" onclick="openArticle(${r.id})">
-                <span class="tag">${r.domainName}</span>
-                <h3 style="font-size:0.98rem;">${r.title}</h3>
-                <div class="card-meta"><span>Read article →</span></div>
-              </div>
-            `).join('')}
-          </div>
-          <div class="pagination" style="justify-content:space-between;border-top:1px solid var(--border);padding-top:1.2rem;">
-            ${prev ? `<button class="btn-outline" onclick="openArticle(${prev.id})">← Previous</button>` : '<span></span>'}
-            ${next ? `<button class="btn-outline" onclick="openArticle(${next.id})">Next Article →</button>` : '<span></span>'}
-          </div>
-        </article>
-      `;
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+    document.getElementById("searchInput").addEventListener("input", applyFilters);
+    document.getElementById("domainFilter").addEventListener("change", applyFilters);
+    document.getElementById("prevPage").addEventListener("click", () => { if (currentPage > 1) { currentPage--; renderArticles(); } });
+    document.getElementById("nextPage").addEventListener("click", () => { currentPage++; renderArticles(); });
 
-    // =========================================
-    // ABOUT / MISSION / TEAM / PROGRAMS / COMMUNITY / CONTACT
-    // =========================================
-    function renderAbout() {
-      app.innerHTML = `
-        <span class="eyebrow">OUR STORY</span>
-        <h1 class="section-title">Science in Service of All Life</h1>
-        <p class="section-sub">Psyconix Research Foundation was established in Patna, Bihar, India, by Ravi Kumar — a researcher, educator, and humanitarian driven by the belief that knowledge belongs to everyone.</p>
-        <div class="quote-box">
-          <p>"The universe is not indifferent to suffering. And neither are we. Science, at its best, is an act of love."</p>
-          <strong style="color:var(--teal);">Ravi Kumar</strong>
-          <div style="font-size:0.82rem;color:var(--muted);">Founder &amp; Director — Patna, Bihar, India</div>
-        </div>
-        <div class="stats-grid">
-          <div class="stat-box"><h3>7</h3><p>Research Domains</p></div>
-          <div class="stat-box"><h3>1,015</h3><p>Open-Access Articles</p></div>
-          <div class="stat-box"><h3>2024</h3><p>Founded</p></div>
-          <div class="stat-box"><h3>∞</h3><p>Open Access</p></div>
-        </div>
-      `;
-    }
-
-    function renderMission() {
-      const pillars = [
-        ['01', 'Rigorous Science', 'Highest standards of scientific methodology, honesty, and peer review.'],
-        ['02', 'Radical Openness', 'Every paper and finding is freely available to anyone in the world.'],
-        ['03', 'Ethical Compass', 'We will not pursue research that harms, exploits, or diminishes any living being.'],
-        ['04', 'Real-World Impact', 'Translating findings into policy, education, and community action.'],
-        ['05', 'Interdisciplinary Thinking', 'Uniting quantum physics, ecology, biology, AI, and social impact.'],
-        ['06', 'Community Ownership', 'We practice science with people, not on them.']
-      ];
-      app.innerHTML = `
-        <span class="eyebrow">OUR MISSION</span>
-        <h1 class="section-title">A World Where Knowledge Heals</h1>
-        <h2 class="serif" style="color:#fff;margin:1.5rem 0 1rem;">Six Pillars of Our Mission</h2>
-        <div class="grid-cards">
-          ${pillars.map(p => `<div class="card"><span class="tag">${p[0]}</span><h3>${p[1]}</h3><p>${p[2]}</p></div>`).join('')}
-        </div>
-        <h2 class="serif" style="color:#fff;margin:2rem 0 1rem;">Vision 2030</h2>
-        <div class="card">
-          <p style="margin-bottom:0.5rem;">• <strong>01</strong> Establish 3 physical research centers in India</p>
-          <p style="margin-bottom:0.5rem;">• <strong>02</strong> Publish 1,000+ open-access research articles</p>
-          <p style="margin-bottom:0.5rem;">• <strong>03</strong> Launch free science education programs in 100 communities</p>
-          <p style="margin-bottom:0.5rem;">• <strong>04</strong> Build a global network of 1,000 volunteer researchers</p>
-          <p style="margin-bottom:0.5rem;">• <strong>05</strong> Provide shelter and food support to 10,000 individuals</p>
-          <p>• <strong>06</strong> Influence at least 5 national science or environmental policies</p>
-        </div>
-      `;
-    }
-
-    function renderTeam() {
-      app.innerHTML = `
-        <span class="eyebrow">OUR PEOPLE</span>
-        <h1 class="section-title">The Minds Behind the Mission</h1>
-        <div class="grid-cards">
-          <div class="card">
-            <span class="tag">Founder &amp; Director</span>
-            <h3>Ravi Kumar</h3>
-            <p style="margin-bottom:0.5rem;">Patna, Bihar, India</p>
-            <p>Researcher, educator, and humanitarian. Founded Psyconix with the vision of science in service of all life.</p>
-          </div>
-          <div class="card">
-            <span class="tag tag-purple">Core Researchers</span>
-            <h3>Research Team</h3>
-            <p style="margin-bottom:0.5rem;">India &amp; Global</p>
-            <p>A distributed network of thinkers, writers, and analysts contributing across all seven research domains.</p>
-          </div>
-        </div>
-      `;
-    }
-
-    function renderPrograms() {
-      app.innerHTML = `
-        <span class="eyebrow">PROGRAMS</span>
-        <h1 class="section-title">Science That Serves Life</h1>
-        <div class="grid-cards">
-          <div class="card"><span class="tag">Active</span><h3>Free Education Initiative</h3><p>Open science education for schools, communities, and individuals across Bihar and beyond.</p></div>
-          <div class="card"><span class="tag tag-gold">Planning</span><h3>Shelter for All</h3><p>Safe, dignified shelter for those without homes — target: 1,000 individuals by 2028.</p></div>
-          <div class="card"><span class="tag tag-gold">Planning</span><h3>Free Food Program</h3><p>Community kitchens and distribution networks — target: 500 meals/day by 2027.</p></div>
-          <div class="card"><span class="tag tag-gold">Planning</span><h3>Physical Research Centers</h3><p>3 brick-and-mortar labs and libraries planned across India, open to all.</p></div>
-          <div class="card"><span class="tag">Active</span><h3>Community Science</h3><p>Citizen science projects across all 7 domains.</p></div>
-          <div class="card"><span class="tag">Active</span><h3>Open Access Publishing</h3><p>1,015 indexed articles free forever with zero paywalls.</p></div>
-        </div>
-      `;
-    }
-
-    function renderCommunity() {
-      app.innerHTML = `
-        <span class="eyebrow">COMMUNITY</span>
-        <h1 class="section-title">Science Belongs to Everyone</h1>
-        <div class="grid-cards">
-          <div class="card clickable" onclick="navigate('articles', 1)"><h3>Read &amp; Share</h3><p>All research is free to read, share, and cite.</p><div class="card-meta"><span>Browse Articles →</span></div></div>
-          <div class="card clickable" onclick="navigate('volunteer')"><h3>Volunteer</h3><p>Contribute research, writing, translation, or data skills.</p><div class="card-meta"><span>Volunteer →</span></div></div>
-          <div class="card clickable" onclick="navigate('fellowship')"><h3>Apply for Fellowship</h3><p>Mentorship and community for emerging researchers.</p><div class="card-meta"><span>Apply Now →</span></div></div>
-          <div class="card clickable" onclick="navigate('donate')"><h3>Donate</h3><p>Support open science and zero-harm outreach.</p><div class="card-meta"><span>Support Us →</span></div></div>
-        </div>
-      `;
-    }
-
-    function renderContact() {
-      app.innerHTML = `
-        <div class="reader">
-          <span class="eyebrow">GET IN TOUCH</span>
-          <h1>Contact Psyconix Research Foundation</h1>
-          <p class="reader-lead">We welcome collaboration, questions, and community ideas 24/7.</p>
-          <p><strong>24/7 Help Desk:</strong> <a href="mailto:help@psyconix.org" style="color:var(--cyan);">help@psyconix.org</a></p>
-          <p><strong>Location:</strong> Patna, Bihar — 800001, India</p>
-          <p><strong>Founder:</strong> Ravi Kumar</p>
-          <p><strong>Primary Domain:</strong> psyconix.org</p>
-        </div>
-      `;
-    }
-
-    // Dynamic 20-Section Page for Every Quick Link (Volunteer, Fellowship, Privacy, FAQ, Glossary, etc.)
-    function renderQuickLinkPage(key) {
-      const label = (QUICK_LINKS.find(x => x[0] === key) || [key, key.toUpperCase()])[1];
-      const sections = Array.from({ length: 20 }, (_, i) => `
-        <div class="card">
-          <span class="tag">${label} • Section ${String(i + 1).padStart(2, '0')}</span>
-          <h3>${label}: Open Guideline &amp; Framework ${i + 1}</h3>
-          <p>This section outlines how Psyconix Research Foundation applies ${label.toLowerCase()} standards across our 7 research domains, 1,015 open-access articles, and zero-harm commitment to humanity, animals, and the living Earth.</p>
-        </div>
-      `).join('');
-      app.innerHTML = `
-        <button class="btn-outline" style="margin-bottom:1.2rem;" onclick="navigate('home')">← Back to Home</button>
-        <span class="eyebrow">PSYCONIX PORTAL • 20-SECTION GUIDE</span>
-        <h1 class="section-title">${label}</h1>
-        <p class="section-sub">Complete, transparent documentation for <strong>${label}</strong> at Psyconix Research Foundation (psyconix.org). For inquiries: <a href="mailto:help@psyconix.org" style="color:var(--cyan);">help@psyconix.org</a></p>
-        <div class="grid-cards">${sections}</div>
-      `;
-    }
-
-    // Boot Website
-    renderHome();
+    renderArticles();
   </script>
 </body>
 </html>

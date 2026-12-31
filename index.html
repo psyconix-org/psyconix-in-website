@@ -551,6 +551,186 @@
     document.getElementById("nextPage").addEventListener("click", () => { currentPage++; renderArticles(); });
 
     renderArticles();
-  </script>
+  
+</script>
+  <!-- === PSYCONIX SAFE ADD-ON (AI Support, Login, 25 Quick Links & Copyright) === -->
+<style>
+  #px-floating-bar {
+    position: fixed; bottom: 20px; right: 20px; z-index: 9999;
+    display: flex; flex-direction: column; gap: 10px; align-items: flex-end;
+  }
+  .px-fab {
+    background: linear-gradient(135deg, #00e5ff, #3b82f6); color: #050811;
+    border: none; padding: 11px 18px; border-radius: 50px; font-weight: 700;
+    cursor: pointer; box-shadow: 0 6px 20px rgba(0,229,255,0.35); font-size: 13px;
+  }
+  .px-fab-dark {
+    background: #0c1222; color: #00e5ff; border: 1px solid #00e5ff;
+  }
+  #px-addon-footer {
+    background: #030712; border-top: 1px solid rgba(0,229,255,0.25);
+    padding: 36px 20px; margin-top: 40px; text-align: center; color: #e2e8f0;
+    font-family: system-ui, sans-serif;
+  }
+  .px-ql-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+    gap: 10px; max-width: 1150px; margin: 20px auto;
+  }
+  .px-ql-btn {
+    background: #0b132b; border: 1px solid rgba(0,229,255,0.22); color: #f1f5f9;
+    padding: 10px; border-radius: 8px; cursor: pointer; font-size: 12.5px; text-align: left;
+  }
+  .px-ql-btn:hover { border-color: #00e5ff; color: #00e5ff; }
+  .px-copyright-box {
+    max-width: 920px; margin: 24px auto 0; padding: 16px;
+    background: rgba(239,68,68,0.08); border: 1px solid rgba(239,68,68,0.35);
+    border-radius: 10px; color: #fca5a5; font-size: 13px; line-height: 1.6;
+  }
+  .px-modal-bg {
+    display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.82);
+    z-index: 10000; align-items: center; justify-content: center; padding: 16px;
+  }
+  .px-modal-card {
+    background: #0b132b; border: 1px solid #00e5ff; border-radius: 14px;
+    max-width: 420px; width: 100%; padding: 22px; color: #f1f5f9; position: relative;
+    font-family: system-ui, sans-serif;
+  }
+  .px-close {
+    position: absolute; top: 10px; right: 14px; background: none; border: none;
+    color: #fff; font-size: 22px; cursor: pointer;
+  }
+  .px-social-btn {
+    width: 100%; padding: 10px; margin: 6px 0; border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.18); background: #111c3a; color: #fff;
+    font-weight: 600; cursor: pointer;
+  }
+  #px-chat-box {
+    display: none; position: fixed; bottom: 130px; right: 20px; width: 320px;
+    max-width: 90vw; background: #0b132b; border: 1px solid #00e5ff;
+    border-radius: 14px; z-index: 10000; overflow: hidden; font-family: system-ui, sans-serif;
+  }
+  #px-chat-msgs { height: 210px; overflow-y: auto; padding: 12px; font-size: 13px; display: flex; flex-direction: column; gap: 8px; }
+  .px-bot { background: rgba(0,229,255,0.14); padding: 8px 10px; border-radius: 8px; align-self: flex-start; color: #f1f5f9; }
+  .px-usr { background: #3b82f6; padding: 8px 10px; border-radius: 8px; align-self: flex-end; color: #fff; }
+</style>
+
+<!-- 25 Quick Links & Strict Copyright Footer -->
+<div id="px-addon-footer">
+  <h3 style="color:#00e5ff; margin-bottom:6px;">Psyconix 25 Quick Links</h3>
+  <p style="font-size:13px; color:#94a3b8;">किसी भी लिंक पर क्लिक करके उसकी जानकारी तुरंत देखें:</p>
+  <div class="px-ql-grid" id="pxQuickLinks"></div>
+  <div class="px-copyright-box">
+    <strong>© 2026 Psyconix Research Foundation (psyconix.org). सर्वाधिकार सुरक्षित।</strong><br>
+    सभी 7 डोमेन के शोध, लेख और डेटा Psyconix Research Foundation की बौद्धिक संपदा हैं। इसका कोई भी दुरुपयोग या प्रकृति व मानवता को नुकसान पहुँचाने वाली किसी भी तकनीक में बिना अनुमति उपयोग सख्त वर्जित है। ऐसा पाए जाने पर कठोर कानूनी कार्रवाई की जाएगी।<br>
+    <span style="color:#94a3b8;">Official Email: help@psyconix.org</span>
+  </div>
+</div>
+
+<!-- Floating Action Buttons -->
+<div id="px-floating-bar">
+  <button class="px-fab px-fab-dark" onclick="document.getElementById('pxLoginModal').style.display='flex'" id="pxLoginBtn">Member Login</button>
+  <button class="px-fab" onclick="pxToggleChat()">AI Support</button>
+</div>
+
+<!-- AI Chat Box -->
+<div id="px-chat-box">
+  <div style="background:#030712; padding:10px 14px; color:#00e5ff; font-weight:700; display:flex; justify-content:space-between;">
+    <span>Psyconix AI Support</span>
+    <span style="cursor:pointer;" onclick="pxToggleChat()">&times;</span>
+  </div>
+  <div id="px-chat-msgs">
+    <div class="px-bot">नमस्ते! मैं Psyconix AI हूँ। आप 7 रिसर्च डोमेन, कॉपीराइट, वॉलंटियर या लॉगिन के बारे में पूछ सकते हैं।</div>
+  </div>
+  <div style="display:flex; border-top:1px solid rgba(0,229,255,0.2);">
+    <input type="text" id="pxChatInput" placeholder="अपना सवाल लिखें..." style="flex:1; padding:9px; background:#030712; color:#fff; border:none; outline:none;" onkeypress="if(event.key==='Enter') pxSendChat()">
+    <button onclick="pxSendChat()" style="background:#00e5ff; color:#030712; border:none; padding:0 14px; font-weight:700; cursor:pointer;">Send</button>
+  </div>
+</div>
+
+<!-- Login Modal -->
+<div class="px-modal-bg" id="pxLoginModal">
+  <div class="px-modal-card">
+    <button class="px-close" onclick="document.getElementById('pxLoginModal').style.display='none'">&times;</button>
+    <h3 style="color:#00e5ff; margin-bottom:8px;">Psyconix Member Login</h3>
+    <input type="tel" id="pxMobile" placeholder="मोबाइल नंबर (+91...)" style="width:100%; padding:10px; border-radius:8px; border:1px solid #00e5ff; background:#030712; color:#fff; margin:8px 0;">
+    <button class="px-fab" style="width:100%; border-radius:8px; margin-bottom:8px;" onclick="pxDoLogin('Mobile')">Continue with Mobile</button>
+    <button class="px-social-btn" onclick="pxDoLogin('Google')">Continue with Google</button>
+    <button class="px-social-btn" onclick="pxDoLogin('Facebook')">Continue with Facebook</button>
+    <button class="px-social-btn" onclick="pxDoLogin('Instagram')">Continue with Instagram</button>
+  </div>
+</div>
+
+<!-- Quick Link Info Modal -->
+<div class="px-modal-bg" id="pxInfoModal">
+  <div class="px-modal-card">
+    <button class="px-close" onclick="document.getElementById('pxInfoModal').style.display='none'">&times;</button>
+    <h3 id="pxInfoTitle" style="color:#00e5ff; margin-bottom:8px;"></h3>
+    <p id="pxInfoText" style="font-size:13.5px; line-height:1.6; color:#e2e8f0;"></p>
+  </div>
+</div>
+
+<script>
+  const pxLinks = [
+    ["Privacy Policy", "आपकी गोपनीयता सुरक्षित है। आपका कोई भी डेटा तीसरे पक्ष को नहीं बेचा जाता।"],
+    ["Terms & Conditions", "वेबसाइट का उपयोग केवल अध्ययन, ज्ञान और प्रकृति-कल्याण के लिए है।"],
+    ["Copyright Notice", "सभी 7 डोमेन के शोध पर Psyconix का पूर्ण कॉपीराइट है। दुरुपयोग पर कानूनी कार्रवाई होगी।"],
+    ["Volunteer Program", "प्रकृति और विज्ञान से जुड़ने के लिए help@psyconix.org पर संपर्क करें।"],
+    ["About Psyconix", "Founder: Ravi Kumar। यह मानवता, पशु-पक्षियों और प्रकृति के लिए एक गैर-लाभकारी पहल है।"],
+    ["Contact Us", "Official Email: help@psyconix.org (24/7 सहायता)"],
+    ["Mission & Vision", "शांतिपूर्ण और पर्यावरण-अनुकूल विज्ञान को बढ़ावा देना।"],
+    ["Open Access Lab Notes", "हमारे शोध नोट्स और अवलोकन इस अनुभाग में संकलित किए जा रहे हैं।"],
+    ["Join Membership", "दाईं ओर नीचे 'Member Login' बटन से जुड़ें।"],
+    ["Research Ethics", "प्रकृति को हानि पहुँचाने वाला कोई भी शोध तुरंत रोक दिया जाता है।"],
+    ["Donate / Support", "शोध कार्यों में सहयोग हेतु help@psyconix.org पर लिखें।"],
+    ["FAQ", "आम सवालों के तुरंत जवाब के लिए AI Support चैट का उपयोग करें।"],
+    ["Careers & Internships", "भविष्य के अवसरों की घोषणा यहीं की जाएगी।"],
+    ["Nature Walk Group", "स्थानीय पक्षियों, कीटों और वनस्पतियों के संरक्षण हेतु समूह।"],
+    ["Press & Media", "मीडिया जानकारी हेतु: help@psyconix.org"],
+    ["Community Guidelines", "सत्य, सम्मान और प्रकृति के प्रति करुणा।"],
+    ["Data Security", "सुरक्षित HTTPS और आधुनिक वेब मानकों पर आधारित।"],
+    ["Anti-Misuse Policy", "हानिकारक तकनीक में हमारे शोध का उपयोग पूर्णतः वर्जित है।"],
+    ["Publications Archive", "सभी प्रकाशित शोध पत्रों का सुरक्षित संग्रह।"],
+    ["Collaboration", "शांतिपूर्ण वैज्ञानिक सहयोग का स्वागत है।"],
+    ["Animal Welfare Pledge", "हर जीव की रक्षा और करुणा का संकल्प।"],
+    ["Climate Action Plan", "प्रदूषण नियंत्रण और पृथ्वी संरक्षण की पहल।"],
+    ["Student Resources", "स्व-अध्ययन (Self-Study) करने वाले विद्यार्थियों हेतु मार्गदर्शिका।"],
+    ["Feedback", "अपने सुझाव help@psyconix.org पर भेजें।"],
+    ["Site Updates", "दिसंबर 2026: AI Support, Member Login, 25 Quick Links और Copyright जोड़ा गया।"]
+  ];
+  const pxGrid = document.getElementById('pxQuickLinks');
+  pxLinks.forEach(([t, d]) => {
+    const b = document.createElement('button');
+    b.className = 'px-ql-btn'; b.textContent = t;
+    b.onclick = () => {
+      document.getElementById('pxInfoTitle').textContent = t;
+      document.getElementById('pxInfoText').textContent = d;
+      document.getElementById('pxInfoModal').style.display = 'flex';
+    };
+    pxGrid.appendChild(b);
+  });
+  function pxToggleChat() {
+    const c = document.getElementById('px-chat-box');
+    c.style.display = c.style.display === 'block' ? 'none' : 'block';
+  }
+  function pxDoLogin(m) {
+    document.getElementById('pxLoginBtn').textContent = 'Member (' + m + ')';
+    document.getElementById('pxLoginModal').style.display = 'none';
+    alert('Psyconix में ' + m + ' से सफलतापूर्वक लॉगिन हो गया!');
+  }
+  function pxSendChat() {
+    const inp = document.getElementById('pxChatInput');
+    const txt = inp.value.trim(); if (!txt) return;
+    const box = document.getElementById('px-chat-msgs');
+    box.innerHTML += `<div class="px-usr">${txt}</div>`;
+    inp.value = '';
+    const l = txt.toLowerCase();
+    let r = "अधिक जानकारी के लिए आप help@psyconix.org पर संपर्क कर सकते हैं।";
+    if (l.includes('copyright') || l.includes('कॉपीराइट')) r = "सभी 7 डोमेन के शोध पर Psyconix का कॉपीराइट है। दुरुपयोग पर सख्त कानूनी कार्रवाई होगी।";
+    else if (l.includes('domain') || l.includes('डोमेन')) r = "हमारे 7 डोमेन: Quantum Physics, Biophysics, AI, Biotechnology, Climate Change, Biodiversity, Social Impact।";
+    else if (l.includes('login') || l.includes('लॉगिन')) r = "दाईं ओर नीचे 'Member Login' बटन से मोबाइल, Google, Facebook या Instagram से जुड़ें।";
+    setTimeout(() => { box.innerHTML += `<div class="px-bot">${r}</div>`; box.scrollTop = box.scrollHeight; }, 300);
+  }
+</script>
+<!-- === END PSYCONIX SAFE ADD-ON === -->
 </body>
 </html>
